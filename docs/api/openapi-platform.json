@@ -1,0 +1,6702 @@
+{
+  "components": {
+    "schemas": {
+      "AutoTopupBody": {
+        "properties": {
+          "amountCents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amountcents"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "orgId": {
+            "title": "Orgid",
+            "type": "string"
+          },
+          "thresholdCents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thresholdcents"
+          }
+        },
+        "required": [
+          "orgId",
+          "enabled"
+        ],
+        "title": "AutoTopupBody",
+        "type": "object"
+      },
+      "CheckpointDeployment": {
+        "additionalProperties": false,
+        "description": "Lifecycle state whose only public model identity is ``checkpoint_id``.",
+        "properties": {
+          "checkpoint_id": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "title": "Checkpoint Id",
+            "type": "string"
+          },
+          "deployment_generation": {
+            "anyOf": [
+              {
+                "maxLength": 2048,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deployment Generation"
+          },
+          "endpoint": {
+            "anyOf": [
+              {
+                "maxLength": 2048,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endpoint"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "maxLength": 16384,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "generation": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Generation",
+            "type": "integer"
+          },
+          "openai_base_url": {
+            "anyOf": [
+              {
+                "maxLength": 2048,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Openai Base Url"
+          },
+          "requested_at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested At"
+          },
+          "state": {
+            "enum": [
+              "deploying",
+              "ready",
+              "undeploying",
+              "undeployed",
+              "failed"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "verified_at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified At"
+          },
+          "verify_sample": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verify Sample"
+          }
+        },
+        "required": [
+          "state",
+          "checkpoint_id"
+        ],
+        "title": "CheckpointDeployment",
+        "type": "object"
+      },
+      "CheckpointItem": {
+        "properties": {
+          "step": {
+            "minimum": 0,
+            "title": "Step",
+            "type": "integer"
+          },
+          "subfolder": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Subfolder",
+            "type": "string"
+          }
+        },
+        "required": [
+          "step",
+          "subfolder"
+        ],
+        "title": "CheckpointItem",
+        "type": "object"
+      },
+      "DatasetUpload": {
+        "additionalProperties": false,
+        "description": "A file already uploaded to the private \"training-uploads\" bucket.\n\n``path`` is the object key, \"{org_id}/{project_id}/{uuid}-{filename}\". The worker\nexchanges it for a signed download url and hands the file to the agent.",
+        "properties": {
+          "name": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "path": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Path",
+            "type": "string"
+          },
+          "size": {
+            "minimum": 0,
+            "title": "Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "path",
+          "size"
+        ],
+        "title": "DatasetUpload",
+        "type": "object"
+      },
+      "DatasetUploadSummary": {
+        "description": "What a job response shows of an upload: never the object path.",
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          }
+        },
+        "title": "DatasetUploadSummary",
+        "type": "object"
+      },
+      "DurableServingSettlement": {
+        "properties": {
+          "outboxId": {
+            "format": "uuid",
+            "title": "Outboxid",
+            "type": "string"
+          },
+          "requestId": {
+            "pattern": "^fsgen-[0-9a-f]{32}$",
+            "title": "Requestid",
+            "type": "string"
+          },
+          "trafficPrincipal": {
+            "discriminator": {
+              "mapping": {
+                "freesolo_org": "#/components/schemas/FreesoloOrgTrafficPrincipal",
+                "openrouter": "#/components/schemas/OpenRouterTrafficPrincipal",
+                "trusted_internal": "#/components/schemas/TrustedInternalTrafficPrincipal"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OpenRouterTrafficPrincipal"
+              },
+              {
+                "$ref": "#/components/schemas/FreesoloOrgTrafficPrincipal"
+              },
+              {
+                "$ref": "#/components/schemas/TrustedInternalTrafficPrincipal"
+              }
+            ],
+            "title": "Trafficprincipal"
+          },
+          "workerId": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Workerid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "outboxId",
+          "workerId",
+          "requestId",
+          "trafficPrincipal"
+        ],
+        "title": "DurableServingSettlement",
+        "type": "object"
+      },
+      "EvalCasePayload": {
+        "description": "One graded case, as `flash env eval --upload` reports it.",
+        "properties": {
+          "actual": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual"
+          },
+          "case_id": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Id"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected"
+          },
+          "input": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metrics"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "success": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Success"
+          },
+          "total_tokens": {
+            "anyOf": [
+              {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Tokens"
+          }
+        },
+        "title": "EvalCasePayload",
+        "type": "object"
+      },
+      "EvalRunUploadRequest": {
+        "properties": {
+          "cases": {
+            "items": {
+              "$ref": "#/components/schemas/EvalCasePayload"
+            },
+            "maxItems": 5000,
+            "title": "Cases",
+            "type": "array"
+          },
+          "environment_reference": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Environment Reference",
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "project_id": {
+            "minLength": 1,
+            "title": "Project Id",
+            "type": "string"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "status": {
+            "default": "completed",
+            "enum": [
+              "completed",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "suite_name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Suite Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "suite_name",
+          "environment_reference"
+        ],
+        "title": "EvalRunUploadRequest",
+        "type": "object"
+      },
+      "EvalRunUploadResponse": {
+        "properties": {
+          "errored_cases": {
+            "default": 0,
+            "title": "Errored Cases",
+            "type": "integer"
+          },
+          "eval_run_id": {
+            "title": "Eval Run Id",
+            "type": "string"
+          },
+          "graded_cases": {
+            "title": "Graded Cases",
+            "type": "integer"
+          },
+          "mean_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Score"
+          },
+          "ok": {
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "passed_cases": {
+            "title": "Passed Cases",
+            "type": "integer"
+          },
+          "total_cases": {
+            "title": "Total Cases",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "eval_run_id",
+          "total_cases",
+          "passed_cases",
+          "graded_cases"
+        ],
+        "title": "EvalRunUploadResponse",
+        "type": "object"
+      },
+      "ExampleMessage": {
+        "additionalProperties": true,
+        "description": "One message of the agent's example request, exactly as its evaluation sent it: every\nfield (tool calls, names, content parts) passes through.",
+        "properties": {
+          "content": {
+            "title": "Content"
+          },
+          "role": {
+            "enum": [
+              "system",
+              "developer",
+              "user",
+              "assistant",
+              "tool"
+            ],
+            "title": "Role",
+            "type": "string"
+          }
+        },
+        "required": [
+          "role"
+        ],
+        "title": "ExampleMessage",
+        "type": "object"
+      },
+      "FlashEnvironmentDeleteBody": {
+        "properties": {
+          "orgId": {
+            "minLength": 1,
+            "title": "Orgid",
+            "type": "string"
+          },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "slug": {
+            "maxLength": 512,
+            "minLength": 3,
+            "pattern": "^[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*$",
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orgId",
+          "projectId",
+          "slug"
+        ],
+        "title": "FlashEnvironmentDeleteBody",
+        "type": "object"
+      },
+      "FlashEnvironmentPublishBody": {
+        "properties": {
+          "apiKeyId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Apikeyid"
+          },
+          "hubPath": {
+            "minLength": 1,
+            "title": "Hubpath",
+            "type": "string"
+          },
+          "hubRef": {
+            "default": "main",
+            "minLength": 1,
+            "title": "Hubref",
+            "type": "string"
+          },
+          "hubRepo": {
+            "default": "freesolo-co/environment-hub",
+            "minLength": 1,
+            "title": "Hubrepo",
+            "type": "string"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "orgId": {
+            "minLength": 1,
+            "title": "Orgid",
+            "type": "string"
+          },
+          "packageSha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Packagesha256"
+          },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "publishedByUserId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Publishedbyuserid"
+          },
+          "slug": {
+            "maxLength": 512,
+            "minLength": 3,
+            "pattern": "^[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*$",
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orgId",
+          "projectId",
+          "slug",
+          "name",
+          "hubPath"
+        ],
+        "title": "FlashEnvironmentPublishBody",
+        "type": "object"
+      },
+      "FlashEnvironmentUseBody": {
+        "properties": {
+          "orgId": {
+            "minLength": 1,
+            "title": "Orgid",
+            "type": "string"
+          },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "runId": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Runid"
+          },
+          "slug": {
+            "maxLength": 512,
+            "minLength": 3,
+            "pattern": "^[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*$",
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orgId",
+          "projectId",
+          "slug"
+        ],
+        "title": "FlashEnvironmentUseBody",
+        "type": "object"
+      },
+      "FlashEnvironmentValidateBody": {
+        "properties": {
+          "orgId": {
+            "minLength": 1,
+            "title": "Orgid",
+            "type": "string"
+          },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "slug": {
+            "maxLength": 512,
+            "minLength": 3,
+            "pattern": "^[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*$",
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orgId",
+          "projectId",
+          "slug"
+        ],
+        "title": "FlashEnvironmentValidateBody",
+        "type": "object"
+      },
+      "FlashProductEventBody": {
+        "description": "A product-analytics event reported by the flash control plane.\n\nCovers control-plane actions that never otherwise touch this backend (e.g.\nan adapter export, which is an hf-to-hf copy inside flash). The event name\nis validated against an allowlist in the route so this can't be used to\nforge arbitrary analytics.",
+        "properties": {
+          "event": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Event",
+            "type": "string"
+          },
+          "orgId": {
+            "minLength": 1,
+            "title": "Orgid",
+            "type": "string"
+          },
+          "properties": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Properties"
+          },
+          "userId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Userid"
+          }
+        },
+        "required": [
+          "orgId",
+          "event"
+        ],
+        "title": "FlashProductEventBody",
+        "type": "object"
+      },
+      "FlashProjectValidateBody": {
+        "properties": {
+          "orgId": {
+            "minLength": 1,
+            "title": "Orgid",
+            "type": "string"
+          },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orgId",
+          "projectId"
+        ],
+        "title": "FlashProjectValidateBody",
+        "type": "object"
+      },
+      "FlashTrainingCheckpointUpsertBody": {
+        "additionalProperties": false,
+        "properties": {
+          "artifactPath": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artifactpath"
+          },
+          "checkpointId": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Checkpointid",
+            "type": "string"
+          },
+          "createdAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Createdat"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metrics"
+          },
+          "orgId": {
+            "minLength": 1,
+            "title": "Orgid",
+            "type": "string"
+          },
+          "phase": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phase"
+          },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "runId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "title": "Runid",
+            "type": "string"
+          },
+          "updatedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updatedat"
+          }
+        },
+        "required": [
+          "orgId",
+          "projectId",
+          "runId",
+          "checkpointId"
+        ],
+        "title": "FlashTrainingCheckpointUpsertBody",
+        "type": "object"
+      },
+      "FlashTrainingRunLifecycle": {
+        "additionalProperties": false,
+        "properties": {
+          "artifactsComplete": {
+            "title": "Artifactscomplete",
+            "type": "boolean"
+          },
+          "cleanupComplete": {
+            "title": "Cleanupcomplete",
+            "type": "boolean"
+          },
+          "progressed": {
+            "title": "Progressed",
+            "type": "boolean"
+          },
+          "started": {
+            "title": "Started",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "started",
+          "progressed",
+          "artifactsComplete",
+          "cleanupComplete"
+        ],
+        "title": "FlashTrainingRunLifecycle",
+        "type": "object"
+      },
+      "FlashTrainingRunUpsertBody": {
+        "additionalProperties": false,
+        "properties": {
+          "algorithm": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Algorithm"
+          },
+          "apiKeyId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Apikeyid"
+          },
+          "artifactsDir": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artifactsdir"
+          },
+          "costUsd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Costusd"
+          },
+          "createdAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Createdat"
+          },
+          "deployments": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/CheckpointDeployment"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deployments"
+          },
+          "environmentSlug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environmentslug"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "gpuStatus": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpustatus"
+          },
+          "gpuType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gputype"
+          },
+          "lastHeartbeat": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastheartbeat"
+          },
+          "lifecycle": {
+            "$ref": "#/components/schemas/FlashTrainingRunLifecycle"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "orgId": {
+            "minLength": 1,
+            "title": "Orgid",
+            "type": "string"
+          },
+          "phase": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phase"
+          },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "reportSequence": {
+            "exclusiveMinimum": 0,
+            "maximum": 9223372036854776000,
+            "title": "Reportsequence",
+            "type": "integer"
+          },
+          "runId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+            "title": "Runid",
+            "type": "string"
+          },
+          "spec": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spec"
+          },
+          "status": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Status",
+            "type": "string"
+          },
+          "updatedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updatedat"
+          },
+          "userId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Userid"
+          }
+        },
+        "required": [
+          "orgId",
+          "projectId",
+          "runId",
+          "status",
+          "lifecycle",
+          "reportSequence"
+        ],
+        "title": "FlashTrainingRunUpsertBody",
+        "type": "object"
+      },
+      "FreesoloOrgTrafficPrincipal": {
+        "properties": {
+          "kind": {
+            "const": "freesolo_org",
+            "title": "Kind",
+            "type": "string"
+          },
+          "orgId": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Orgid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "orgId"
+        ],
+        "title": "FreesoloOrgTrafficPrincipal",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "InternalClaimJobsRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "training",
+            "title": "Action",
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "worker_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Worker Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "worker_id",
+          "action",
+          "limit"
+        ],
+        "title": "InternalClaimJobsRequest",
+        "type": "object"
+      },
+      "InternalCodexLogCreateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "maxLength": 50000,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "org_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Org Id",
+            "type": "string"
+          },
+          "training_agent_job_id": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Training Agent Job Id"
+          }
+        },
+        "required": [
+          "org_id",
+          "content"
+        ],
+        "title": "InternalCodexLogCreateRequest",
+        "type": "object"
+      },
+      "InternalDatasetDownloadRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Job Id",
+            "type": "string"
+          },
+          "path": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Path",
+            "type": "string"
+          },
+          "project_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "project_id",
+          "path"
+        ],
+        "title": "InternalDatasetDownloadRequest",
+        "type": "object"
+      },
+      "InternalJobAgentStateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Job Id",
+            "type": "string"
+          },
+          "project_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Project Id",
+            "type": "string"
+          },
+          "state": {
+            "additionalProperties": true,
+            "title": "State",
+            "type": "object"
+          },
+          "worker_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Worker Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "project_id",
+          "worker_id",
+          "state"
+        ],
+        "title": "InternalJobAgentStateRequest",
+        "type": "object"
+      },
+      "InternalJobBlockedRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Error",
+            "type": "string"
+          },
+          "job_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Job Id",
+            "type": "string"
+          },
+          "project_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Project Id",
+            "type": "string"
+          },
+          "result": {
+            "additionalProperties": true,
+            "title": "Result",
+            "type": "object"
+          },
+          "worker_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Worker Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "project_id",
+          "worker_id",
+          "error"
+        ],
+        "title": "InternalJobBlockedRequest",
+        "type": "object"
+      },
+      "InternalJobFailedRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Error",
+            "type": "string"
+          },
+          "job_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Job Id",
+            "type": "string"
+          },
+          "project_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Project Id",
+            "type": "string"
+          },
+          "worker_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Worker Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "project_id",
+          "worker_id",
+          "error"
+        ],
+        "title": "InternalJobFailedRequest",
+        "type": "object"
+      },
+      "InternalJobLiveStatusRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Job Id",
+            "type": "string"
+          },
+          "live_status": {
+            "maxLength": 64000,
+            "minLength": 1,
+            "title": "Live Status",
+            "type": "string"
+          },
+          "project_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Project Id",
+            "type": "string"
+          },
+          "worker_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Worker Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "project_id",
+          "worker_id",
+          "live_status"
+        ],
+        "title": "InternalJobLiveStatusRequest",
+        "type": "object"
+      },
+      "InternalJobMessagesAckRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Job Id",
+            "type": "string"
+          },
+          "message_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Message Ids",
+            "type": "array"
+          },
+          "project_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Project Id",
+            "type": "string"
+          },
+          "worker_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Worker Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "project_id",
+          "worker_id",
+          "message_ids"
+        ],
+        "title": "InternalJobMessagesAckRequest",
+        "type": "object"
+      },
+      "InternalJobReplyRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "job_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Job Id",
+            "type": "string"
+          },
+          "project_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Project Id",
+            "type": "string"
+          },
+          "worker_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Worker Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "project_id",
+          "worker_id",
+          "content"
+        ],
+        "title": "InternalJobReplyRequest",
+        "type": "object"
+      },
+      "InternalJobStatesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "job_ids": {
+            "items": {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Job Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "job_ids"
+        ],
+        "title": "InternalJobStatesRequest",
+        "type": "object"
+      },
+      "InternalJobSucceededRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Job Id",
+            "type": "string"
+          },
+          "project_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Project Id",
+            "type": "string"
+          },
+          "result": {
+            "additionalProperties": true,
+            "title": "Result",
+            "type": "object"
+          },
+          "worker_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Worker Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "project_id",
+          "worker_id"
+        ],
+        "title": "InternalJobSucceededRequest",
+        "type": "object"
+      },
+      "InternalJobTracesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Job Id",
+            "type": "string"
+          },
+          "project_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "project_id"
+        ],
+        "title": "InternalJobTracesRequest",
+        "type": "object"
+      },
+      "InternalJobUserStoppedRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "default": "Training agent job stopped by user",
+            "maxLength": 20000,
+            "title": "Error",
+            "type": "string"
+          },
+          "job_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Job Id",
+            "type": "string"
+          },
+          "project_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Project Id",
+            "type": "string"
+          },
+          "result": {
+            "additionalProperties": true,
+            "title": "Result",
+            "type": "object"
+          },
+          "worker_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Worker Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "project_id",
+          "worker_id"
+        ],
+        "title": "InternalJobUserStoppedRequest",
+        "type": "object"
+      },
+      "InternalJobsSyncRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "job_ids": {
+            "items": {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Job Ids",
+            "type": "array"
+          },
+          "worker_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Worker Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_ids",
+          "worker_id"
+        ],
+        "title": "InternalJobsSyncRequest",
+        "type": "object"
+      },
+      "InternalTrainingUsageBody": {
+        "properties": {
+          "costCents": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Costcents",
+            "type": "integer"
+          },
+          "estimate": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate"
+          },
+          "gpu": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu"
+          },
+          "method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Method"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "orgId": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Orgid",
+            "type": "string"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider"
+          },
+          "runId": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Runid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orgId",
+          "runId",
+          "costCents"
+        ],
+        "title": "InternalTrainingUsageBody",
+        "type": "object"
+      },
+      "InternalWorkerIdRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "worker_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Worker Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "worker_id"
+        ],
+        "title": "InternalWorkerIdRequest",
+        "type": "object"
+      },
+      "OpenRouterTrafficPrincipal": {
+        "properties": {
+          "kind": {
+            "const": "openrouter",
+            "title": "Kind",
+            "type": "string"
+          },
+          "publicModelId": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Publicmodelid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "publicModelId"
+        ],
+        "title": "OpenRouterTrafficPrincipal",
+        "type": "object"
+      },
+      "PaymentMethodBody": {
+        "properties": {
+          "orgId": {
+            "title": "Orgid",
+            "type": "string"
+          },
+          "paymentMethodId": {
+            "title": "Paymentmethodid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orgId",
+          "paymentMethodId"
+        ],
+        "title": "PaymentMethodBody",
+        "type": "object"
+      },
+      "ProjectCreateBody": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "name": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "trainMode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "agent",
+                  "manual"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trainmode"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "ProjectCreateBody",
+        "type": "object"
+      },
+      "PromoCodeBody": {
+        "properties": {
+          "code": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "orgId": {
+            "title": "Orgid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orgId",
+          "code"
+        ],
+        "title": "PromoCodeBody",
+        "type": "object"
+      },
+      "RunCheckpointsBody": {
+        "properties": {
+          "baseModel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Basemodel"
+          },
+          "checkpoints": {
+            "items": {
+              "$ref": "#/components/schemas/CheckpointItem"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "title": "Checkpoints",
+            "type": "array"
+          },
+          "orgId": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Orgid",
+            "type": "string"
+          },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "repoId": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Repoid",
+            "type": "string"
+          },
+          "repoType": {
+            "default": "dataset",
+            "pattern": "^(dataset|model)$",
+            "title": "Repotype",
+            "type": "string"
+          },
+          "runId": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Runid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orgId",
+          "projectId",
+          "runId",
+          "repoId",
+          "checkpoints"
+        ],
+        "title": "RunCheckpointsBody",
+        "type": "object"
+      },
+      "RunCreateRequest": {
+        "additionalProperties": true,
+        "properties": {
+          "config": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Config"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "trainingAgentJobId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trainingagentjobid"
+          },
+          "trainingTaskId": {
+            "format": "uuid",
+            "title": "Trainingtaskid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "projectId",
+          "trainingTaskId"
+        ],
+        "title": "RunCreateRequest",
+        "type": "object"
+      },
+      "RunCreateResponse": {
+        "properties": {
+          "ok": {
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id"
+        ],
+        "title": "RunCreateResponse",
+        "type": "object"
+      },
+      "RunUpdateRequest": {
+        "additionalProperties": true,
+        "properties": {
+          "config": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Config"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "pending",
+                  "running",
+                  "completed",
+                  "failed",
+                  "cancelled"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "trainingTaskId": {
+            "format": "uuid",
+            "title": "Trainingtaskid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "trainingTaskId"
+        ],
+        "title": "RunUpdateRequest",
+        "type": "object"
+      },
+      "RunUpdateResponse": {
+        "properties": {
+          "ok": {
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id"
+        ],
+        "title": "RunUpdateResponse",
+        "type": "object"
+      },
+      "ServingAuthorizeBody": {
+        "additionalProperties": false,
+        "properties": {
+          "apiKey": {
+            "title": "Apikey",
+            "type": "string"
+          },
+          "modelId": {
+            "title": "Modelid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "apiKey",
+          "modelId"
+        ],
+        "title": "ServingAuthorizeBody",
+        "type": "object"
+      },
+      "ServingTeardownBody": {
+        "additionalProperties": false,
+        "properties": {
+          "orgId": {
+            "title": "Orgid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orgId"
+        ],
+        "title": "ServingTeardownBody",
+        "type": "object"
+      },
+      "SetupIntentBody": {
+        "properties": {
+          "orgId": {
+            "title": "Orgid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orgId"
+        ],
+        "title": "SetupIntentBody",
+        "type": "object"
+      },
+      "TopupBody": {
+        "properties": {
+          "amountCents": {
+            "minimum": 1,
+            "title": "Amountcents",
+            "type": "integer"
+          },
+          "orgId": {
+            "title": "Orgid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orgId",
+          "amountCents"
+        ],
+        "title": "TopupBody",
+        "type": "object"
+      },
+      "TraceProject": {
+        "description": "A project a caller can export traces from.",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "TraceProject",
+        "type": "object"
+      },
+      "TraceProjectsResponse": {
+        "properties": {
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/TraceProject"
+            },
+            "title": "Projects",
+            "type": "array"
+          }
+        },
+        "required": [
+          "projects"
+        ],
+        "title": "TraceProjectsResponse",
+        "type": "object"
+      },
+      "TracesExportResponse": {
+        "description": "A project's traces in the requested shape.\n\n`format` echoes what produced `records`:\n\n- ``records``: ``{\"input\", \"output\"}`` environment records, dropping straight\n  into an environment's dataset/train.jsonl. SFT and GRPO both read these.\n- ``prompts``: ``{\"input\"}`` only, for GRPO, which samples its own\n  completions. Keeps traces whose reply never arrived, so it usually yields\n  more rows than ``records`` over the same traces.\n- ``raw``: the stored trace rows with their spans, converted by nothing.\n\n`traces` counts what was read; `skipped` is how many produced no record\n(always 0 for ``raw``).",
+        "properties": {
+          "format": {
+            "title": "Format",
+            "type": "string"
+          },
+          "records": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "integer"
+          },
+          "traces": {
+            "title": "Traces",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "records",
+          "traces",
+          "skipped",
+          "format"
+        ],
+        "title": "TracesExportResponse",
+        "type": "object"
+      },
+      "TrainingAgentDryRunResponse": {
+        "description": "A job that passed every check, priced, and not queued (``dryRun``).",
+        "properties": {
+          "dryRun": {
+            "const": true,
+            "default": true,
+            "title": "Dryrun",
+            "type": "boolean"
+          },
+          "environment": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environment"
+          },
+          "ok": {
+            "const": true,
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "quote": {
+            "additionalProperties": true,
+            "title": "Quote",
+            "type": "object"
+          },
+          "trainingTaskId": {
+            "title": "Trainingtaskid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "trainingTaskId",
+          "quote"
+        ],
+        "title": "TrainingAgentDryRunResponse",
+        "type": "object"
+      },
+      "TrainingAgentJobListResponse": {
+        "properties": {
+          "jobs": {
+            "items": {
+              "$ref": "#/components/schemas/TrainingAgentJobResponse"
+            },
+            "title": "Jobs",
+            "type": "array"
+          },
+          "ok": {
+            "const": true,
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "jobs"
+        ],
+        "title": "TrainingAgentJobListResponse",
+        "type": "object"
+      },
+      "TrainingAgentJobResponse": {
+        "properties": {
+          "action": {
+            "enum": [
+              "draft",
+              "tracer",
+              "optimize",
+              "training"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "baseModel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Basemodel"
+          },
+          "createdAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Createdat"
+          },
+          "datasetUploads": {
+            "items": {
+              "$ref": "#/components/schemas/DatasetUploadSummary"
+            },
+            "title": "Datasetuploads",
+            "type": "array"
+          },
+          "environmentSlug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environmentslug"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "example": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ExampleMessage"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Example"
+          },
+          "exampleSettings": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Examplesettings"
+          },
+          "exampleTools": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exampletools"
+          },
+          "exampleValues": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Examplevalues"
+          },
+          "finishedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finishedat"
+          },
+          "freeRun": {
+            "default": false,
+            "title": "Freerun",
+            "type": "boolean"
+          },
+          "includeTraces": {
+            "default": false,
+            "title": "Includetraces",
+            "type": "boolean"
+          },
+          "jobId": {
+            "title": "Jobid",
+            "type": "string"
+          },
+          "liveStatus": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Livestatus"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "priceCents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pricecents"
+          },
+          "projectId": {
+            "title": "Projectid",
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt"
+          },
+          "repoUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repourl"
+          },
+          "researcherModel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Researchermodel"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "startedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startedat"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "blocked",
+              "user_stopped",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "thinking": {
+            "default": false,
+            "title": "Thinking",
+            "type": "boolean"
+          },
+          "trainingTaskId": {
+            "title": "Trainingtaskid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "jobId",
+          "projectId",
+          "trainingTaskId",
+          "action",
+          "status",
+          "createdAt",
+          "message"
+        ],
+        "title": "TrainingAgentJobResponse",
+        "type": "object"
+      },
+      "TrainingAgentQueuedResponse": {
+        "properties": {
+          "job": {
+            "$ref": "#/components/schemas/TrainingAgentJobResponse"
+          },
+          "ok": {
+            "const": true,
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "job"
+        ],
+        "title": "TrainingAgentQueuedResponse",
+        "type": "object"
+      },
+      "TrainingAgentStopRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "orgId": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Orgid"
+          },
+          "projectId": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Projectid",
+            "type": "string"
+          },
+          "trainingTaskId": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Trainingtaskid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "trainingTaskId"
+        ],
+        "title": "TrainingAgentStopRequest",
+        "type": "object"
+      },
+      "TrainingJobAskedRequest": {
+        "additionalProperties": false,
+        "description": "A question about a finished job and the answer the job page got for it.",
+        "properties": {
+          "answer": {
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Answer",
+            "type": "string"
+          },
+          "orgId": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Orgid"
+          },
+          "projectId": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Projectid",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "trainingTaskId": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Trainingtaskid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "trainingTaskId",
+          "question",
+          "answer"
+        ],
+        "title": "TrainingJobAskedRequest",
+        "type": "object"
+      },
+      "TrainingJobDeployRequest": {
+        "additionalProperties": false,
+        "description": "Deploy the checkpoint a job delivered; ``dryRun`` checks it without deploying.",
+        "properties": {
+          "dryRun": {
+            "default": false,
+            "title": "Dryrun",
+            "type": "boolean"
+          },
+          "orgId": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Orgid"
+          }
+        },
+        "title": "TrainingJobDeployRequest",
+        "type": "object"
+      },
+      "TrainingJobMessageRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "orgId": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Orgid"
+          },
+          "projectId": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Projectid",
+            "type": "string"
+          },
+          "trainingTaskId": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Trainingtaskid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "trainingTaskId",
+          "content"
+        ],
+        "title": "TrainingJobMessageRequest",
+        "type": "object"
+      },
+      "TrainingJobPageResponse": {
+        "description": "Everything the job page paints first, behind one set of checks.\n\n``job`` is what ``GET /jobs/{id}`` returns; ``jobs``, ``messages`` and ``activity`` are\nwhat the list, messages and activity reads return, or null when that one read failed\n(the page then fetches that piece itself).",
+        "properties": {
+          "activity": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Activity"
+          },
+          "job": {
+            "$ref": "#/components/schemas/TrainingAgentJobResponse"
+          },
+          "jobs": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/TrainingAgentJobResponse"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jobs"
+          },
+          "messages": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Messages"
+          },
+          "ok": {
+            "const": true,
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "job",
+          "jobs",
+          "messages",
+          "activity"
+        ],
+        "title": "TrainingJobPageResponse",
+        "type": "object"
+      },
+      "TrainingJobResumeRequest": {
+        "additionalProperties": false,
+        "description": "Continue a job, optionally telling the agent what to do next.",
+        "properties": {
+          "message": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "orgId": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Orgid"
+          },
+          "projectId": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Projectid",
+            "type": "string"
+          },
+          "trainingTaskId": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Trainingtaskid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "trainingTaskId"
+        ],
+        "title": "TrainingJobResumeRequest",
+        "type": "object"
+      },
+      "TrainingOrgSecretsRequest": {
+        "additionalProperties": false,
+        "description": "Secrets for one project. Projects in an org never share them, so a project is required.",
+        "properties": {
+          "orgId": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Orgid"
+          },
+          "projectId": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Projectid",
+            "type": "string"
+          },
+          "secrets": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Secrets",
+            "type": "object"
+          },
+          "trainingTaskId": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trainingtaskid"
+          }
+        },
+        "required": [
+          "projectId"
+        ],
+        "title": "TrainingOrgSecretsRequest",
+        "type": "object"
+      },
+      "TrainingOrgSecretsResponse": {
+        "properties": {
+          "ok": {
+            "const": true,
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "saved": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Saved",
+            "type": "array"
+          }
+        },
+        "required": [
+          "saved"
+        ],
+        "title": "TrainingOrgSecretsResponse",
+        "type": "object"
+      },
+      "TrainingPrecheckBody": {
+        "properties": {
+          "estimateCents": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "title": "Estimatecents",
+            "type": "integer"
+          },
+          "orgId": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Orgid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orgId",
+          "estimateCents"
+        ],
+        "title": "TrainingPrecheckBody",
+        "type": "object"
+      },
+      "TrainingRunRequest": {
+        "additionalProperties": false,
+        "description": "The one training-agent request: a task description the agent trains a model for.\n\nThe job has a single stage. The agent researches and trains autonomously within a fixed\nGPU-hour budget and time limit, then delivers the checkpoint it selected. The prompt and\nthe optional source repository are persisted onto the project's training task.",
+        "properties": {
+          "action": {
+            "const": "training",
+            "default": "training",
+            "title": "Action",
+            "type": "string"
+          },
+          "baseModel": {
+            "default": "Qwen/Qwen3.5-9B",
+            "maxLength": 100,
+            "title": "Basemodel",
+            "type": "string"
+          },
+          "datasetUploads": {
+            "items": {
+              "$ref": "#/components/schemas/DatasetUpload"
+            },
+            "maxItems": 20,
+            "title": "Datasetuploads",
+            "type": "array"
+          },
+          "dryRun": {
+            "default": false,
+            "title": "Dryrun",
+            "type": "boolean"
+          },
+          "environmentSlug": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environmentslug"
+          },
+          "environmentVariables": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Environmentvariables",
+            "type": "object"
+          },
+          "includeTraces": {
+            "default": false,
+            "title": "Includetraces",
+            "type": "boolean"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "orgId": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Orgid"
+          },
+          "projectId": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Projectid",
+            "type": "string"
+          },
+          "prompt": {
+            "maxLength": 8000,
+            "minLength": 20,
+            "title": "Prompt",
+            "type": "string"
+          },
+          "researcherModel": {
+            "default": "gpt-6.3-astra",
+            "maxLength": 100,
+            "title": "Researchermodel",
+            "type": "string"
+          },
+          "sourceRepoUrl": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourcerepourl"
+          },
+          "thinking": {
+            "default": false,
+            "title": "Thinking",
+            "type": "boolean"
+          },
+          "trainingTaskId": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trainingtaskid"
+          }
+        },
+        "required": [
+          "projectId",
+          "prompt"
+        ],
+        "title": "TrainingRunRequest",
+        "type": "object"
+      },
+      "TrainingUploadUrlRequest": {
+        "additionalProperties": false,
+        "description": "One data file a job will read: where to upload it (`flash gym start --file`).",
+        "properties": {
+          "fileName": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Filename",
+            "type": "string"
+          },
+          "orgId": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Orgid"
+          },
+          "projectId": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Projectid",
+            "type": "string"
+          },
+          "size": {
+            "exclusiveMinimum": 0,
+            "title": "Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "projectId",
+          "fileName",
+          "size"
+        ],
+        "title": "TrainingUploadUrlRequest",
+        "type": "object"
+      },
+      "TrustedInternalTrafficPrincipal": {
+        "properties": {
+          "billingAttributionExplicit": {
+            "default": false,
+            "title": "Billingattributionexplicit",
+            "type": "boolean"
+          },
+          "kind": {
+            "const": "trusted_internal",
+            "title": "Kind",
+            "type": "string"
+          },
+          "orgId": {
+            "anyOf": [
+              {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Orgid"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "title": "TrustedInternalTrafficPrincipal",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WandbLinkRequest": {
+        "additionalProperties": true,
+        "properties": {
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "trainingTaskId": {
+            "format": "uuid",
+            "title": "Trainingtaskid",
+            "type": "string"
+          },
+          "wandb_url": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Wandb Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "projectId",
+          "trainingTaskId",
+          "wandb_url"
+        ],
+        "title": "WandbLinkRequest",
+        "type": "object"
+      },
+      "WandbLinkResponse": {
+        "properties": {
+          "ok": {
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "wandb_urls": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Wandb Urls",
+            "type": "array"
+          }
+        },
+        "required": [
+          "run_id",
+          "wandb_urls"
+        ],
+        "title": "WandbLinkResponse",
+        "type": "object"
+      },
+      "YcCreditBody": {
+        "properties": {
+          "orgId": {
+            "format": "uuid",
+            "title": "Orgid",
+            "type": "string"
+          },
+          "verificationUrl": {
+            "title": "Verificationurl",
+            "type": "string"
+          }
+        },
+        "required": [
+          "orgId",
+          "verificationUrl"
+        ],
+        "title": "YcCreditBody",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Platform Backend",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/auth/verify": {
+      "get": {
+        "operationId": "verify_auth_api_auth_verify_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "title": "Response Verify Auth Api Auth Verify Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Verify Auth",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/billing": {
+      "get": {
+        "operationId": "get_billing_api_billing_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "orgId",
+            "required": true,
+            "schema": {
+              "title": "Orgid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Billing Api Billing Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Billing",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/billing/auto-topup": {
+      "put": {
+        "operationId": "put_auto_topup_api_billing_auto_topup_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AutoTopupBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Put Auto Topup Api Billing Auto Topup Put",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Auto Topup",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/billing/credits": {
+      "get": {
+        "description": "`flash credits`: the org's one prepaid balance (gym runs, Flash training and serving\nall draw from it), whether the caller's next gym run is free, and gym run prices.",
+        "operationId": "get_credits_api_billing_credits_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "orgId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Orgid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Credits Api Billing Credits Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Credits",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/billing/customer": {
+      "delete": {
+        "description": "Delete the org's Stripe customer + saved payment methods on org deletion.\n\nOwner-gated; the frontend org-delete flow calls this BEFORE removing the org row\n(the org_billing row that holds the stripe customer id cascade-deletes with the\norg). Best-effort by design: failures here are logged and surfaced but must not\nblock the rest of org teardown.",
+        "operationId": "delete_billing_customer_api_billing_customer_delete",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "orgId",
+            "required": true,
+            "schema": {
+              "title": "Orgid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Delete Billing Customer Api Billing Customer Delete",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Billing Customer",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/billing/payment-method": {
+      "delete": {
+        "operationId": "delete_payment_method_api_billing_payment_method_delete",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "orgId",
+            "required": true,
+            "schema": {
+              "title": "Orgid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Delete Payment Method Api Billing Payment Method Delete",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Payment Method",
+        "tags": [
+          "billing"
+        ]
+      },
+      "post": {
+        "operationId": "post_payment_method_api_billing_payment_method_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentMethodBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Payment Method Api Billing Payment Method Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Payment Method",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/billing/promo-code": {
+      "post": {
+        "description": "Redeem a promo code to credit the org's balance -- no card required.\n\nAny org member can redeem; the grant is one-per-(org, code). The code -> amount\nmapping is hard-coded in the backend (PROMO_CODES).",
+        "operationId": "post_promo_code_api_billing_promo_code_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromoCodeBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Promo Code Api Billing Promo Code Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Promo Code",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/billing/serving-usage/durable": {
+      "post": {
+        "description": "Settle the immutable event currently leased to this drainer.",
+        "operationId": "post_durable_serving_usage_api_billing_serving_usage_durable_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DurableServingSettlement"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Durable Serving Usage Api Billing Serving Usage Durable Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Durable Serving Usage",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/billing/setup-intent": {
+      "post": {
+        "operationId": "post_setup_intent_api_billing_setup_intent_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetupIntentBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Setup Intent Api Billing Setup Intent Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Setup Intent",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/billing/topup": {
+      "post": {
+        "operationId": "post_topup_api_billing_topup_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopupBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Topup Api Billing Topup Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Topup",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/billing/training-usage/internal": {
+      "post": {
+        "description": "Charge a completed managed Flash training run using an explicit org id.\n\nMachine-to-machine: the Flash control plane calls this after a run reaches ``done``,\nauthenticated with the operator internal key. The run is charged idempotently by ``runId``;\nthe org comes from Flash's persisted non-secret billing context.",
+        "operationId": "post_internal_training_usage_api_billing_training_usage_internal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalTrainingUsageBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Internal Training Usage Api Billing Training Usage Internal Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Internal Training Usage",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/billing/training-usage/precheck": {
+      "post": {
+        "description": "Verify-only budget pre-flight before a managed flash run is allocated a GPU.\n\nMachine-to-machine: the flash control plane calls this at submit (internal key + explicit org\nid) with the run's flash.cost estimate. Returns 402 when the org can't cover the estimate (no\nbalance and no card+auto-topup), so the control plane rejects the run BEFORE any GPU is\nallocated -- instead of letting it train to completion and only then failing to bill. This\nmoves no money: the real debit still happens at completion from the actual ``cost_usd``.",
+        "operationId": "post_training_usage_precheck_api_billing_training_usage_precheck_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainingPrecheckBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Training Usage Precheck Api Billing Training Usage Precheck Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Training Usage Precheck",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/billing/webhook": {
+      "post": {
+        "operationId": "post_webhook_api_billing_webhook_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Post Webhook",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/billing/yc": {
+      "post": {
+        "operationId": "post_yc_credit_api_billing_yc_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/YcCreditBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Yc Credit Api Billing Yc Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Yc Credit",
+        "tags": [
+          "billing"
+        ]
+      }
+    },
+    "/api/evals/runs": {
+      "post": {
+        "operationId": "upload_eval_run_api_evals_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvalRunUploadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvalRunUploadResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Upload Eval Run",
+        "tags": [
+          "evals"
+        ]
+      }
+    },
+    "/api/flash/environments/hub/provision/internal": {
+      "post": {
+        "description": "Run one bounded pass of seeded environment hub provisioning.\n\n`orgId` narrows the pass to one organization so a member-triggered run cannot advance the\nretry backoff on other organizations' rows. the cron sweep omits it and runs globally.",
+        "operationId": "post_environment_hub_provision_api_flash_environments_hub_provision_internal_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "orgId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Orgid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "title": "Response Post Environment Hub Provision Api Flash Environments Hub Provision Internal Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Environment Hub Provision",
+        "tags": [
+          "flash"
+        ]
+      }
+    },
+    "/api/flash/environments/internal": {
+      "delete": {
+        "description": "Drop a Flash Hub environment mirror row when the control plane deletes it.\n\nCalled by the Flash control plane after it removes the environment from Hub\nstorage. This must NOT call Flash back, to avoid a delete loop.",
+        "operationId": "delete_flash_environment_mirror_api_flash_environments_internal_delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlashEnvironmentDeleteBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Delete Flash Environment Mirror Api Flash Environments Internal Delete",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Flash Environment Mirror",
+        "tags": [
+          "flash"
+        ]
+      },
+      "post": {
+        "description": "Persist a Flash Hub environment after the control plane publishes it.",
+        "operationId": "post_flash_environment_publish_api_flash_environments_internal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlashEnvironmentPublishBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Flash Environment Publish Api Flash Environments Internal Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Flash Environment Publish",
+        "tags": [
+          "flash"
+        ]
+      }
+    },
+    "/api/flash/environments/use/internal": {
+      "post": {
+        "description": "Record that a Flash run referenced a Hub environment slug.",
+        "operationId": "post_flash_environment_use_api_flash_environments_use_internal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlashEnvironmentUseBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Post Flash Environment Use Api Flash Environments Use Internal Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Flash Environment Use",
+        "tags": [
+          "flash"
+        ]
+      }
+    },
+    "/api/flash/environments/validate/internal": {
+      "post": {
+        "description": "Validate an environment's project association without mutating it.",
+        "operationId": "post_flash_environment_validate_api_flash_environments_validate_internal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlashEnvironmentValidateBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Post Flash Environment Validate Api Flash Environments Validate Internal Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Flash Environment Validate",
+        "tags": [
+          "flash"
+        ]
+      }
+    },
+    "/api/flash/events/internal": {
+      "post": {
+        "description": "Record a product-analytics event reported by the flash control plane.",
+        "operationId": "post_flash_product_event_api_flash_events_internal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlashProductEventBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Post Flash Product Event Api Flash Events Internal Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Flash Product Event",
+        "tags": [
+          "flash"
+        ]
+      }
+    },
+    "/api/flash/projects/validate/internal": {
+      "post": {
+        "description": "Validate an active project within an explicitly supplied organization.\n\nReturns the project's and the org's slugs as well as the ids: the control plane builds the\n``<org-slug>/<project-slug>/<name>`` environment slug from them, and this is the call it\nalready makes before publishing. The org slug is what lets the org-agnostic internal key\npublish on a customer's behalf, strictly into the org it named.",
+        "operationId": "post_flash_project_validate_api_flash_projects_validate_internal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlashProjectValidateBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "boolean"
+                      }
+                    ]
+                  },
+                  "title": "Response Post Flash Project Validate Api Flash Projects Validate Internal Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Flash Project Validate",
+        "tags": [
+          "flash"
+        ]
+      }
+    },
+    "/api/flash/runs/checkpoints/internal": {
+      "post": {
+        "description": "Persist a checkpoint/artifact snapshot for a managed Flash training run.",
+        "operationId": "post_flash_training_checkpoint_api_flash_runs_checkpoints_internal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlashTrainingCheckpointUpsertBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Post Flash Training Checkpoint Api Flash Runs Checkpoints Internal Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Flash Training Checkpoint",
+        "tags": [
+          "flash"
+        ]
+      }
+    },
+    "/api/flash/runs/internal": {
+      "post": {
+        "description": "Persist the latest status for a managed Flash training run.",
+        "operationId": "post_flash_training_run_api_flash_runs_internal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlashTrainingRunUpsertBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Post Flash Training Run Api Flash Runs Internal Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Flash Training Run",
+        "tags": [
+          "flash"
+        ]
+      }
+    },
+    "/api/projects": {
+      "get": {
+        "operationId": "get_projects_api_projects_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response Get Projects Api Projects Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Projects",
+        "tags": [
+          "projects"
+        ]
+      },
+      "post": {
+        "operationId": "post_project_api_projects_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectCreateBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "boolean"
+                      }
+                    ]
+                  },
+                  "title": "Response Post Project Api Projects Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Project",
+        "tags": [
+          "projects"
+        ]
+      }
+    },
+    "/api/projects/{project_id}": {
+      "get": {
+        "operationId": "get_project_by_id_api_projects__project_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Project By Id Api Projects  Project Id  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Project By Id",
+        "tags": [
+          "projects"
+        ]
+      }
+    },
+    "/api/runs": {
+      "post": {
+        "operationId": "create_run_api_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunCreateResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Run",
+        "tags": [
+          "runs"
+        ]
+      }
+    },
+    "/api/runs/internal/checkpoints": {
+      "get": {
+        "operationId": "get_checkpoints_api_runs_internal_checkpoints_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "runId",
+            "required": true,
+            "schema": {
+              "maxLength": 300,
+              "minLength": 1,
+              "title": "Runid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "orgId",
+            "required": true,
+            "schema": {
+              "maxLength": 300,
+              "minLength": 1,
+              "title": "Orgid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Projectid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Checkpoints Api Runs Internal Checkpoints Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Checkpoints",
+        "tags": [
+          "runs-internal"
+        ]
+      },
+      "post": {
+        "operationId": "record_checkpoints_api_runs_internal_checkpoints_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunCheckpointsBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Record Checkpoints Api Runs Internal Checkpoints Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Record Checkpoints",
+        "tags": [
+          "runs-internal"
+        ]
+      }
+    },
+    "/api/runs/{run_id}": {
+      "patch": {
+        "operationId": "update_run_route_api_runs__run_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunUpdateResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Run Route",
+        "tags": [
+          "runs"
+        ]
+      }
+    },
+    "/api/runs/{run_id}/wandb": {
+      "post": {
+        "operationId": "link_wandb_api_runs__run_id__wandb_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WandbLinkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WandbLinkResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Link Wandb",
+        "tags": [
+          "runs"
+        ]
+      }
+    },
+    "/api/serving/authorize": {
+      "post": {
+        "description": "Authorize one catalog base or exact permanent checkpoint.\n\nUser API keys may reach only checkpoints bound to their organization. The hosted checkpoint\nbinding is the authoritative ownership source shared with serving billing. Training containers\nuse the internal credential with live job context and may sample catalog bases only.",
+        "operationId": "post_serving_authorize_api_serving_authorize_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingAuthorizeBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Serving Authorize Api Serving Authorize Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Serving Authorize",
+        "tags": [
+          "serving"
+        ]
+      }
+    },
+    "/api/serving/teardown": {
+      "post": {
+        "description": "Undeploy an organization's exact hosted checkpoints before org deletion.",
+        "operationId": "post_serving_teardown_api_serving_teardown_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingTeardownBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Serving Teardown Api Serving Teardown Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Serving Teardown",
+        "tags": [
+          "serving"
+        ]
+      }
+    },
+    "/api/traces/export": {
+      "get": {
+        "operationId": "export_traces_api_traces_export_get",
+        "parameters": [
+          {
+            "description": "project whose traces to export",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "description": "project whose traces to export",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 1000,
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "one of records, prompts, raw",
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "default": "records",
+              "description": "one of records, prompts, raw",
+              "title": "Format",
+              "type": "string"
+            }
+          },
+          {
+            "description": "only these traces of the project (repeatable)",
+            "in": "query",
+            "name": "trace_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  "maxItems": 1000,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "only these traces of the project (repeatable)",
+              "title": "Trace Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TracesExportResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Traces",
+        "tags": [
+          "traces"
+        ]
+      }
+    },
+    "/api/traces/projects": {
+      "get": {
+        "operationId": "list_projects_api_traces_projects_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraceProjectsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Projects",
+        "tags": [
+          "traces"
+        ]
+      }
+    },
+    "/api/training/datasets/upload-url": {
+      "post": {
+        "description": "A signed url to upload one data file for a job in this project, then pass its path in\nthe job's datasetUploads. The web app mints these itself; this is the API-key path.",
+        "operationId": "mint_upload_url_api_training_datasets_upload_url_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainingUploadUrlRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Mint Upload Url Api Training Datasets Upload Url Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mint Upload Url",
+        "tags": [
+          "training"
+        ]
+      }
+    },
+    "/api/training/internal/codex-logs": {
+      "post": {
+        "operationId": "create_log_api_training_internal_codex_logs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalCodexLogCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Create Log Api Training Internal Codex Logs Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Log",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/agent-state": {
+      "post": {
+        "operationId": "save_agent_state_api_training_internal_jobs_agent_state_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalJobAgentStateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Save Agent State Api Training Internal Jobs Agent State Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Agent State",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/blocked": {
+      "post": {
+        "operationId": "mark_blocked_api_training_internal_jobs_blocked_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalJobBlockedRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Mark Blocked Api Training Internal Jobs Blocked Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mark Blocked",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/claim": {
+      "post": {
+        "operationId": "claim_jobs_api_training_internal_jobs_claim_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalClaimJobsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Claim Jobs Api Training Internal Jobs Claim Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Claim Jobs",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/dataset-download": {
+      "post": {
+        "operationId": "create_dataset_download_url_api_training_internal_jobs_dataset_download_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalDatasetDownloadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Create Dataset Download Url Api Training Internal Jobs Dataset Download Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Dataset Download Url",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/failed": {
+      "post": {
+        "operationId": "mark_failed_api_training_internal_jobs_failed_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalJobFailedRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Mark Failed Api Training Internal Jobs Failed Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mark Failed",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/live-status": {
+      "post": {
+        "operationId": "update_live_status_api_training_internal_jobs_live_status_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalJobLiveStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Update Live Status Api Training Internal Jobs Live Status Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Live Status",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/messages/ack": {
+      "post": {
+        "description": "The worker confirms the agent received these messages.",
+        "operationId": "ack_job_messages_api_training_internal_jobs_messages_ack_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalJobMessagesAckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Ack Job Messages Api Training Internal Jobs Messages Ack Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ack Job Messages",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/messages/reply": {
+      "post": {
+        "description": "The agent's answer to the user (``bench-flash reply``), shown in the job chat.",
+        "operationId": "post_agent_reply_api_training_internal_jobs_messages_reply_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalJobReplyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Agent Reply Api Training Internal Jobs Messages Reply Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Agent Reply",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/requeue-interrupted": {
+      "post": {
+        "operationId": "requeue_interrupted_jobs_api_training_internal_jobs_requeue_interrupted_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalWorkerIdRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Requeue Interrupted Jobs Api Training Internal Jobs Requeue Interrupted Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Requeue Interrupted Jobs",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/requeue-stale": {
+      "post": {
+        "operationId": "requeue_stale_jobs_api_training_internal_jobs_requeue_stale_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Requeue Stale Jobs Api Training Internal Jobs Requeue Stale Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Requeue Stale Jobs",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/statuses": {
+      "post": {
+        "description": "Status, claim and finish time for many jobs at once (absent ids have no row).",
+        "operationId": "job_statuses_api_training_internal_jobs_statuses_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalJobStatesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Job Statuses Api Training Internal Jobs Statuses Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Job Statuses",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/succeeded": {
+      "post": {
+        "operationId": "mark_succeeded_api_training_internal_jobs_succeeded_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalJobSucceededRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Mark Succeeded Api Training Internal Jobs Succeeded Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mark Succeeded",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/sync": {
+      "post": {
+        "description": "One poll for all of a worker's jobs: heartbeat, standing and undelivered messages.\n\nHeartbeats and messages cover only the jobs still running under this worker. Every\nknown job's status and claim come back so the worker can tell a user stop from a requeue.",
+        "operationId": "sync_jobs_api_training_internal_jobs_sync_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalJobsSyncRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Sync Jobs Api Training Internal Jobs Sync Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sync Jobs",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/traces-export": {
+      "post": {
+        "description": "Every trace of the job's project as JSONL (one raw trace with its spans per line).\n\nOnly for a job queued with \"include tracing data\" on, and only its own project's traces.",
+        "operationId": "export_job_traces_api_training_internal_jobs_traces_export_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalJobTracesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Export Job Traces",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/internal/jobs/user-stopped": {
+      "post": {
+        "operationId": "mark_user_stopped_api_training_internal_jobs_user_stopped_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InternalJobUserStoppedRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Mark User Stopped Api Training Internal Jobs User Stopped Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mark User Stopped",
+        "tags": [
+          "training-internal"
+        ]
+      }
+    },
+    "/api/training/jobs": {
+      "get": {
+        "operationId": "list_jobs_api_training_jobs_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "orgId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Orgid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "projectId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Projectid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "trainingTaskId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Trainingtaskid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrainingAgentJobListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Jobs",
+        "tags": [
+          "training"
+        ]
+      },
+      "post": {
+        "operationId": "enqueue_job_api_training_jobs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainingRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/TrainingAgentQueuedResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/TrainingAgentDryRunResponse"
+                    }
+                  ],
+                  "title": "Response Enqueue Job Api Training Jobs Post"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Enqueue Job",
+        "tags": [
+          "training"
+        ]
+      }
+    },
+    "/api/training/jobs/{job_id}": {
+      "get": {
+        "operationId": "get_job_api_training_jobs__job_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "orgId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Orgid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "projectId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Projectid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "trainingTaskId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Trainingtaskid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrainingAgentQueuedResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Job",
+        "tags": [
+          "training"
+        ]
+      }
+    },
+    "/api/training/jobs/{job_id}/asked": {
+      "post": {
+        "description": "Keep a question about a finished job, and its answer, in the job's thread so it is still\nthere after a reload. Stored as delivered, so continuing the job never hands it to the agent.",
+        "operationId": "save_answered_question_api_training_jobs__job_id__asked_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainingJobAskedRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Save Answered Question Api Training Jobs  Job Id  Asked Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Answered Question",
+        "tags": [
+          "training"
+        ]
+      }
+    },
+    "/api/training/jobs/{job_id}/deploy": {
+      "get": {
+        "description": "The deployment state of the checkpoint the job delivered.",
+        "operationId": "get_job_deployment_api_training_jobs__job_id__deploy_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "orgId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Orgid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Job Deployment Api Training Jobs  Job Id  Deploy Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Job Deployment",
+        "tags": [
+          "training"
+        ]
+      },
+      "post": {
+        "description": "Deploy the checkpoint the job delivered (what the job page's \"use the model\" does).",
+        "operationId": "deploy_job_checkpoint_api_training_jobs__job_id__deploy_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainingJobDeployRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Deploy Job Checkpoint Api Training Jobs  Job Id  Deploy Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Deploy Job Checkpoint",
+        "tags": [
+          "training"
+        ]
+      }
+    },
+    "/api/training/jobs/{job_id}/messages": {
+      "get": {
+        "operationId": "list_job_messages_api_training_jobs__job_id__messages_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Projectid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "trainingTaskId",
+            "required": true,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Trainingtaskid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "orgId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Orgid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response List Job Messages Api Training Jobs  Job Id  Messages Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Job Messages",
+        "tags": [
+          "training"
+        ]
+      },
+      "post": {
+        "description": "Steer the agent: the worker hands the message to it within seconds.",
+        "operationId": "send_job_message_api_training_jobs__job_id__messages_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainingJobMessageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Send Job Message Api Training Jobs  Job Id  Messages Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Send Job Message",
+        "tags": [
+          "training"
+        ]
+      }
+    },
+    "/api/training/jobs/{job_id}/page": {
+      "get": {
+        "description": "The job page's first paint in one request: the job, its task's job list, its chat\nand the newest page of its activity.\n\nThe checks of ``GET /jobs/{id}`` (org, project, task) gate every piece. They run in the\nsame round trip as the reads, and nothing is returned unless they pass. A failed list,\nchat or activity read comes back null so the page can fetch that piece itself.",
+        "operationId": "get_job_page_api_training_jobs__job_id__page_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "trainingTaskId",
+            "required": true,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Trainingtaskid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "orgId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Orgid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "projectId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Projectid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 100,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "activityLimit",
+            "required": false,
+            "schema": {
+              "default": 200,
+              "maximum": 200,
+              "minimum": 0,
+              "title": "Activitylimit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrainingJobPageResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Job Page",
+        "tags": [
+          "training"
+        ]
+      }
+    },
+    "/api/training/jobs/{job_id}/resume": {
+      "post": {
+        "description": "Continue a stopped, failed or blocked job: the same research picks up where it ended\n(no new fee; paused or failed time does not count). An optional message is the first thing\nthe agent reads.",
+        "operationId": "resume_job_api_training_jobs__job_id__resume_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainingJobResumeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrainingAgentQueuedResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resume Job",
+        "tags": [
+          "training"
+        ]
+      }
+    },
+    "/api/training/jobs/{job_id}/stop": {
+      "post": {
+        "operationId": "stop_job_api_training_jobs__job_id__stop_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainingAgentStopRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrainingAgentQueuedResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Stop Job",
+        "tags": [
+          "training"
+        ]
+      }
+    },
+    "/api/training/researcher-models": {
+      "get": {
+        "description": "The researchers a job can run on, each with its price (observed cost, at cost) and\nwhether this environment can run it yet.",
+        "operationId": "list_researcher_models_api_training_researcher_models_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response List Researcher Models Api Training Researcher Models Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Researcher Models",
+        "tags": [
+          "training"
+        ]
+      }
+    },
+    "/api/training/secrets": {
+      "post": {
+        "operationId": "upsert_secrets_api_training_secrets_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrainingOrgSecretsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrainingOrgSecretsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Upsert Secrets",
+        "tags": [
+          "training"
+        ]
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "healthcheck_healthz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Healthcheck Healthz Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Healthcheck",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/v1/chat/completions": {
+      "post": {
+        "operationId": "chat_completions_v1_chat_completions_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Chat Completions",
+        "tags": [
+          "recording-proxy"
+        ]
+      }
+    },
+    "/v1/traces/{trace_id}/scores": {
+      "post": {
+        "operationId": "post_trace_scores_v1_traces__trace_id__scores_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "trace_id",
+            "required": true,
+            "schema": {
+              "title": "Trace Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Post Trace Scores V1 Traces  Trace Id  Scores Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Trace Scores",
+        "tags": [
+          "trace-scores"
+        ]
+      }
+    }
+  }
+}

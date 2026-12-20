@@ -1,0 +1,29 @@
+{
+  "name": "error-platform-project-422",
+  "request": {
+    "method": "GET",
+    "host": "api.freesolo.co",
+    "path": "/api/projects/not-a-uuid"
+  },
+  "status": 422,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "note": "malformed project id",
+  "response": {
+    "detail": [
+      {
+        "type": "uuid_parsing",
+        "loc": [
+          "path",
+          "project_id"
+        ],
+        "msg": "Input should be a valid UUID, invalid character: found `n` at 1",
+        "input": "not-a-uuid",
+        "ctx": {
+          "error": "invalid character: found `n` at 1"
+        }
+      }
+    ]
+  }
+}

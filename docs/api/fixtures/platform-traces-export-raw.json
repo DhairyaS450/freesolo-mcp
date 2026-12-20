@@ -1,0 +1,207 @@
+{
+  "name": "platform-traces-export-raw",
+  "request": {
+    "method": "GET",
+    "host": "api.freesolo.co",
+    "path": "/api/traces/export",
+    "query": {
+      "project_id": "00000000-0000-4000-8000-000000000003",
+      "limit": "3",
+      "format": "raw"
+    }
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "response": {
+    "records": [
+      {
+        "id": "00000000-0000-4000-8000-00000000000e",
+        "created_at": "2026-12-18T22:45:47.01+00:00",
+        "project_id": "00000000-0000-4000-8000-000000000003",
+        "model": "example-support-agent/final",
+        "trace_title": "Please cancel order #W8841207, I changed my mind.",
+        "metadata": {
+          "source": "freesolo.sample",
+          "feature": "support-desk"
+        },
+        "score": 1,
+        "success": true,
+        "scorers_data": [
+          {
+            "name": "policy_followed",
+            "score": 1,
+            "success": true
+          }
+        ],
+        "spans": [
+          {
+            "id": "00000000-0000-4000-8000-00000000000f",
+            "trace_id": "00000000-0000-4000-8000-00000000000e",
+            "created_at": "2026-12-18T22:45:47.01+00:00",
+            "name": "chat.completions",
+            "provider": "freesolo",
+            "model": "example-support-agent/final",
+            "duration_ms": 412,
+            "input_tokens": 66,
+            "output_tokens": 3,
+            "status_code": "OK",
+            "error": null,
+            "otel_span_id": null,
+            "otel_parent_span_id": null,
+            "input_payload": {
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "[text, 164 chars]"
+                },
+                {
+                  "role": "user",
+                  "content": "Please cancel order #W8841207, I changed my mind."
+                }
+              ],
+              "temperature": 0
+            },
+            "output_payload": {
+              "choices": [
+                {
+                  "message": {
+                    "role": "assistant",
+                    "content": "[text, 78 chars]"
+                  }
+                }
+              ]
+            },
+            "attributes": null
+          }
+        ]
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000010",
+        "created_at": "2026-12-18T20:45:47.01+00:00",
+        "project_id": "00000000-0000-4000-8000-000000000003",
+        "model": "gpt-4o",
+        "trace_title": "I ordered the wrong size. Can you cancel order #W2378156?",
+        "metadata": {
+          "source": "freesolo.sample",
+          "feature": "support-desk"
+        },
+        "score": 1,
+        "success": true,
+        "scorers_data": [
+          {
+            "name": "policy_followed",
+            "score": 1,
+            "success": true
+          }
+        ],
+        "spans": [
+          {
+            "id": "00000000-0000-4000-8000-000000000011",
+            "trace_id": "00000000-0000-4000-8000-000000000010",
+            "created_at": "2026-12-18T20:45:47.01+00:00",
+            "name": "chat.completions",
+            "provider": "openai",
+            "model": "gpt-4o",
+            "duration_ms": 1412,
+            "input_tokens": 68,
+            "output_tokens": 3,
+            "status_code": "OK",
+            "error": null,
+            "otel_span_id": null,
+            "otel_parent_span_id": null,
+            "input_payload": {
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "[text, 164 chars]"
+                },
+                {
+                  "role": "user",
+                  "content": "I ordered the wrong size. Can you cancel order #W2378156?"
+                }
+              ],
+              "temperature": 0
+            },
+            "output_payload": {
+              "choices": [
+                {
+                  "message": {
+                    "role": "assistant",
+                    "content": "[text, 91 chars]"
+                  }
+                }
+              ]
+            },
+            "attributes": null
+          }
+        ]
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000012",
+        "created_at": "2026-12-18T18:45:47.01+00:00",
+        "project_id": "00000000-0000-4000-8000-000000000003",
+        "model": "example-support-agent/final",
+        "trace_title": "Yes, go ahead and cancel it.",
+        "metadata": {
+          "source": "freesolo.sample",
+          "feature": "support-desk"
+        },
+        "score": 1,
+        "success": true,
+        "scorers_data": [
+          {
+            "name": "policy_followed",
+            "score": 1,
+            "success": true
+          }
+        ],
+        "spans": [
+          {
+            "id": "00000000-0000-4000-8000-000000000013",
+            "trace_id": "00000000-0000-4000-8000-000000000012",
+            "created_at": "2026-12-18T18:45:47.01+00:00",
+            "name": "chat.completions",
+            "provider": "freesolo",
+            "model": "example-support-agent/final",
+            "duration_ms": 388,
+            "input_tokens": 64,
+            "output_tokens": 3,
+            "status_code": "OK",
+            "error": null,
+            "otel_span_id": null,
+            "otel_parent_span_id": null,
+            "input_payload": {
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "[text, 164 chars]"
+                },
+                {
+                  "role": "user",
+                  "content": "Yes, go ahead and cancel it."
+                }
+              ],
+              "temperature": 0
+            },
+            "output_payload": {
+              "choices": [
+                {
+                  "message": {
+                    "role": "assistant",
+                    "content": "[text, 107 chars]"
+                  }
+                }
+              ]
+            },
+            "attributes": null
+          }
+        ]
+      }
+    ],
+    "traces": 3,
+    "skipped": 0,
+    "format": "raw"
+  }
+}

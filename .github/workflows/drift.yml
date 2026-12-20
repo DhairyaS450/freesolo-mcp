@@ -1,0 +1,46 @@
+name: API drift
+
+# Weekly: fetch both public Freesolo OpenAPI documents and compare every route this
+# project calls against the snapshot in docs/api/. Opens an issue when one changed.
+# No API key is used.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - name: Compare live OpenAPI documents with the snapshot
+        id: check
+        run: |
+          set +e
+          pnpm --silent check:drift --out drift-report.md
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Fail when the check itself broke
+        if: steps.check.outputs.code != '0' && steps.check.outputs.code != '1'
+        run: exit 1
+      - name: Open or update the drift issue
+        if: steps.check.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh issue list --state open --label api-drift --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file drift-report.md
+          else
+            gh label create api-drift --color D93F0B --description "The Freesolo API changed a route this project calls" 2>/dev/null || true
+            gh issue create --title "Freesolo API drift detected" --label api-drift --body-file drift-report.md
+          fi

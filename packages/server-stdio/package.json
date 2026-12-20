@@ -1,0 +1,44 @@
+{
+  "name": "freesolo-mcp",
+  "version": "0.1.0",
+  "description": "Unofficial MCP server for Freesolo (Flash and Agent Training). Runs locally over stdio.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/DhairyaS450/freesolo-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DhairyaS450/freesolo-mcp.git",
+    "directory": "packages/server-stdio"
+  },
+  "bugs": "https://github.com/DhairyaS450/freesolo-mcp/issues",
+  "type": "module",
+  "bin": {
+    "freesolo-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20.3"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "freesolo",
+    "flash",
+    "fine-tuning",
+    "claude"
+  ],
+  "scripts": {
+    "build": "tsup && node scripts/third-party.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "node scripts/prepack.mjs"
+  },
+  "devDependencies": {
+    "@freesolo-mcp/core": "workspace:*",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,14 @@
+freesolo-mcp
+Copyright 2026 DhairyaS450
+
+This is an unofficial, community-built client for the Freesolo API.
+It is not affiliated with, endorsed by, or supported by Freesolo.
+
+Request shapes were derived from Freesolo's public OpenAPI documents and
+from the Apache-2.0 licensed Flash CLI (https://github.com/freesolo-co/flash).
+No Freesolo source code is included in this repository.
+
+The published npm package contains a bundled copy of third-party software:
+the MCP TypeScript SDK, zod and the packages they use. Their names, versions
+and license texts are in dist/THIRD_PARTY_LICENSES.txt inside the package.
+The build writes that file.

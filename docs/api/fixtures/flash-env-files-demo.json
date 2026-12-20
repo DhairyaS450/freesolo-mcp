@@ -1,0 +1,16 @@
+{
+  "name": "flash-env-files-demo",
+  "request": {
+    "method": "GET",
+    "host": "flash.freesolo.co",
+    "path": "/v1/env-files/n-a%2Fexample%2Fexample"
+  },
+  "status": 403,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "note": "env_id sent percent-encoded",
+  "response": {
+    "detail": "you can only download environments in your own namespace (example-org/...); got 'n-a/example/example'"
+  }
+}

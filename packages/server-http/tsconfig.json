@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@freesolo-mcp/core": ["../core/src/index.ts"],
+      "@freesolo-mcp/core/node": ["../core/src/node/index.ts"]
+    }
+  },
+  "include": ["src", "test"]
+}

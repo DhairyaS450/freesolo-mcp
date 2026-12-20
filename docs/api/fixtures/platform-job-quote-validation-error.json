@@ -1,0 +1,35 @@
+{
+  "name": "platform-job-quote-validation-error",
+  "request": {
+    "method": "POST",
+    "host": "api.freesolo.co",
+    "path": "/api/training/jobs",
+    "body": {
+      "action": "training",
+      "projectId": "00000000-0000-4000-8000-000000000003",
+      "prompt": "too short",
+      "dryRun": true
+    }
+  },
+  "status": 422,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "note": "Dry run with a prompt under 20 characters, to capture the 422 shape.",
+  "response": {
+    "detail": [
+      {
+        "type": "string_too_short",
+        "loc": [
+          "body",
+          "prompt"
+        ],
+        "msg": "String should have at least 20 characters",
+        "input": "too short",
+        "ctx": {
+          "min_length": 20
+        }
+      }
+    ]
+  }
+}

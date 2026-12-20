@@ -1,0 +1,22 @@
+{
+  "name": "flash-me",
+  "request": {
+    "method": "GET",
+    "host": "flash.freesolo.co",
+    "path": "/v1/me"
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "response": {
+    "kind": "freesolo_api_key",
+    "key_prefix": "fslo_[SCRUBBED]",
+    "email": "user@example.com",
+    "user_id": "00000000-0000-4000-8000-000000000001",
+    "org_id": "00000000-0000-4000-8000-000000000002",
+    "org_slug": "example-org",
+    "org_name": "Example Org",
+    "api_key_id": "[SCRUBBED]"
+  }
+}

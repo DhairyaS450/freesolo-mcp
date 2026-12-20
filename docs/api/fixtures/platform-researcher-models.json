@@ -1,0 +1,36 @@
+{
+  "name": "platform-researcher-models",
+  "request": {
+    "method": "GET",
+    "host": "api.freesolo.co",
+    "path": "/api/training/researcher-models"
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "response": {
+    "models": [
+      {
+        "id": "gpt-6.3-astra",
+        "label": "GPT-6.3 Astra",
+        "provider": "cliproxy",
+        "enabled": true,
+        "default": true,
+        "observedRuns": 37,
+        "elo": 1507,
+        "eloGames": 69
+      },
+      {
+        "id": "claude-fable-5-2",
+        "label": "Claude Fable 5.2",
+        "provider": "cliproxy",
+        "enabled": false,
+        "default": false,
+        "observedRuns": 24,
+        "elo": 1735,
+        "eloGames": 70
+      }
+    ]
+  }
+}

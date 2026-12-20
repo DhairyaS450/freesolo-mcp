@@ -1,0 +1,38 @@
+{
+  "name": "platform-job-messages",
+  "request": {
+    "method": "GET",
+    "host": "api.freesolo.co",
+    "path": "/api/training/jobs/00000000-0000-4000-8000-000000000004/messages",
+    "query": {
+      "projectId": "00000000-0000-4000-8000-000000000003",
+      "trainingTaskId": "00000000-0000-4000-8000-000000000005"
+    }
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "note": "U2: how is a pending agent question represented?",
+  "response": {
+    "ok": true,
+    "messages": [
+      {
+        "id": "00000000-0000-4000-8000-000000000006",
+        "content": "It sometimes cancels an order before the customer confirms. Can you make it always ask first?",
+        "author": "user",
+        "createdAt": "2026-12-17T18:59:47.717+00:00",
+        "deliveredAt": "2026-12-17T19:00:47.717+00:00",
+        "answeredAt": null
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000007",
+        "content": "Yes. I added conversations where the customer has not confirmed yet, and any change made without a yes now scores as a failure. Pass rate is 0.62 so far, up from 0.31 untrained.",
+        "author": "agent",
+        "createdAt": "2026-12-17T19:03:47.717+00:00",
+        "deliveredAt": null,
+        "answeredAt": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "capturedAt": "2026-12-20T17:17:38.652Z",
+  "note": "Captured by scripts/phase0-probe.ts. Ids, emails, org names and key-like strings are scrubbed. Long arrays and strings are cut.",
+  "dryRunsChangedNothing": true,
+  "before": {
+    "balanceCents": 0,
+    "freeRunAvailable": true,
+    "jobs": 1,
+    "deployments": 0
+  },
+  "after": {
+    "balanceCents": 0,
+    "freeRunAvailable": true,
+    "jobs": 1,
+    "deployments": 0
+  },
+  "calls": [
+    {
+      "name": "flash-health",
+      "method": "GET",
+      "path": "/v1/health",
+      "status": 200,
+      "durationMs": 227
+    },
+    {
+      "name": "flash-me",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 200,
+      "durationMs": 971
+    },
+    {
+      "name": "flash-models",
+      "method": "GET",
+      "path": "/v1/models",
+      "status": 200,
+      "durationMs": 927
+    },
+    {
+      "name": "flash-envs",
+      "method": "GET",
+      "path": "/v1/envs",
+      "status": 200,
+      "durationMs": 1251
+    },
+    {
+      "name": "flash-runs",
+      "method": "GET",
+      "path": "/v1/runs",
+      "status": 200,
+      "durationMs": 1035
+    },
+    {
+      "name": "flash-deployments",
+      "method": "GET",
+      "path": "/v1/deployments",
+      "status": 200,
+      "durationMs": 1083
+    },
+    {
+      "name": "platform-auth-verify",
+      "method": "GET",
+      "path": "/api/auth/verify",
+      "status": 200,
+      "durationMs": 1060
+    },
+    {
+      "name": "platform-credits",
+      "method": "GET",
+      "path": "/api/billing/credits",
+      "status": 200,
+      "durationMs": 912
+    },
+    {
+      "name": "platform-projects",
+      "method": "GET",
+      "path": "/api/projects",
+      "status": 200,
+      "durationMs": 930
+    },
+    {
+      "name": "platform-researcher-models",
+      "method": "GET",
+      "path": "/api/training/researcher-models",
+      "status": 200,
+      "durationMs": 369
+    },
+    {
+      "name": "platform-jobs",
+      "method": "GET",
+      "path": "/api/training/jobs",
+      "status": 200,
+      "durationMs": 851
+    },
+    {
+      "name": "platform-trace-projects",
+      "method": "GET",
+      "path": "/api/traces/projects",
+      "status": 200,
+      "durationMs": 732
+    },
+    {
+      "name": "platform-project",
+      "method": "GET",
+      "path": "/api/projects/00000000-0000-4000-8000-000000000003",
+      "status": 200,
+      "durationMs": 515
+    },
+    {
+      "name": "platform-jobs-by-project",
+      "method": "GET",
+      "path": "/api/training/jobs",
+      "status": 200,
+      "durationMs": 868
+    },
+    {
+      "name": "platform-job-demo",
+      "method": "GET",
+      "path": "/api/training/jobs/00000000-0000-4000-8000-000000000004",
+      "status": 200,
+      "durationMs": 1032
+    },
+    {
+      "name": "platform-job-page",
+      "method": "GET",
+      "path": "/api/training/jobs/00000000-0000-4000-8000-000000000004/page",
+      "status": 200,
+      "durationMs": 877
+    },
+    {
+      "name": "platform-job-messages",
+      "method": "GET",
+      "path": "/api/training/jobs/00000000-0000-4000-8000-000000000004/messages",
+      "status": 200,
+      "durationMs": 693
+    },
+    {
+      "name": "platform-job-deployment",
+      "method": "GET",
+      "path": "/api/training/jobs/00000000-0000-4000-8000-000000000004/deploy",
+      "status": 404,
+      "durationMs": 563
+    },
+    {
+      "name": "platform-job-deploy-dry-run",
+      "method": "POST",
+      "path": "/api/training/jobs/00000000-0000-4000-8000-000000000004/deploy",
+      "status": 404,
+      "durationMs": 349
+    },
+    {
+      "name": "platform-job-quote-dry-run",
+      "method": "POST",
+      "path": "/api/training/jobs",
+      "status": 200,
+      "durationMs": 1527
+    },
+    {
+      "name": "platform-job-quote-dry-run-27b",
+      "method": "POST",
+      "path": "/api/training/jobs",
+      "status": 200,
+      "durationMs": 1546
+    },
+    {
+      "name": "platform-job-quote-validation-error",
+      "method": "POST",
+      "path": "/api/training/jobs",
+      "status": 422,
+      "durationMs": 213
+    },
+    {
+      "name": "platform-traces-export-records",
+      "method": "GET",
+      "path": "/api/traces/export",
+      "status": 200,
+      "durationMs": 886
+    },
+    {
+      "name": "platform-traces-export-prompts",
+      "method": "GET",
+      "path": "/api/traces/export",
+      "status": 200,
+      "durationMs": 976
+    },
+    {
+      "name": "platform-traces-export-raw",
+      "method": "GET",
+      "path": "/api/traces/export",
+      "status": 200,
+      "durationMs": 751
+    },
+    {
+      "name": "flash-env-files-demo",
+      "method": "GET",
+      "path": "/v1/env-files/n-a%2Fexample%2Fexample",
+      "status": 403,
+      "durationMs": 603
+    },
+    {
+      "name": "flash-env-files-demo-raw-slashes",
+      "method": "GET",
+      "path": "/v1/env-files/n-a/example/example",
+      "status": 403,
+      "durationMs": 478
+    },
+    {
+      "name": "error-platform-job-404",
+      "method": "GET",
+      "path": "/api/training/jobs/00000000-0000-4000-8000-000000000014",
+      "status": 404,
+      "durationMs": 472
+    },
+    {
+      "name": "error-platform-project-404",
+      "method": "GET",
+      "path": "/api/projects/00000000-0000-4000-8000-000000000014",
+      "status": 404,
+      "durationMs": 286
+    },
+    {
+      "name": "error-platform-project-422",
+      "method": "GET",
+      "path": "/api/projects/not-a-uuid",
+      "status": 422,
+      "durationMs": 183
+    },
+    {
+      "name": "error-flash-run-404",
+      "method": "GET",
+      "path": "/v1/runs/flash-1700000000-00000001",
+      "status": 404,
+      "durationMs": 485
+    },
+    {
+      "name": "error-flash-run-logs-404",
+      "method": "GET",
+      "path": "/v1/runs/flash-1700000000-00000001/logs",
+      "status": 404,
+      "durationMs": 480
+    },
+    {
+      "name": "error-flash-run-deployment-404",
+      "method": "GET",
+      "path": "/v1/runs/flash-1700000000-00000001/deploy",
+      "status": 404,
+      "durationMs": 836
+    },
+    {
+      "name": "error-platform-no-key",
+      "method": "GET",
+      "path": "/api/auth/verify",
+      "status": 401,
+      "durationMs": 29
+    },
+    {
+      "name": "error-platform-bad-key",
+      "method": "GET",
+      "path": "/api/auth/verify",
+      "status": 401,
+      "durationMs": 184
+    },
+    {
+      "name": "error-flash-no-key",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 401,
+      "durationMs": 31
+    },
+    {
+      "name": "error-flash-bad-key",
+      "method": "GET",
+      "path": "/v1/me",
+      "status": 401,
+      "durationMs": 191
+    },
+    {
+      "name": "platform-credits-after",
+      "method": "GET",
+      "path": "/api/billing/credits",
+      "status": 200,
+      "durationMs": 777
+    },
+    {
+      "name": "platform-jobs-after",
+      "method": "GET",
+      "path": "/api/training/jobs",
+      "status": 200,
+      "durationMs": 539
+    },
+    {
+      "name": "flash-deployments-after",
+      "method": "GET",
+      "path": "/v1/deployments",
+      "status": 200,
+      "durationMs": 551
+    }
+  ],
+  "skipped": [
+    {
+      "name": "flash-run",
+      "reason": "the key sees no manual runs"
+    },
+    {
+      "name": "flash-run-logs",
+      "reason": "the key sees no manual runs"
+    },
+    {
+      "name": "flash-run-checkpoints",
+      "reason": "the key sees no manual runs"
+    },
+    {
+      "name": "flash-run-deployment",
+      "reason": "the key sees no manual runs"
+    },
+    {
+      "name": "flash-run-deploy-dry-run",
+      "reason": "the key sees no manual runs"
+    },
+    {
+      "name": "flash-env-files-own",
+      "reason": "the key sees no published environments"
+    }
+  ]
+}

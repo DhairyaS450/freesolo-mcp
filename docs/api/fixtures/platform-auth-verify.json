@@ -1,0 +1,26 @@
+{
+  "name": "platform-auth-verify",
+  "request": {
+    "method": "GET",
+    "host": "api.freesolo.co",
+    "path": "/api/auth/verify"
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "response": {
+    "ok": true,
+    "user_id": "00000000-0000-4000-8000-000000000001",
+    "org_id": "00000000-0000-4000-8000-000000000002",
+    "org": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "slug": "example-org",
+      "name": "Example Org"
+    },
+    "org_slug": "example-org",
+    "org_name": "Example Org",
+    "api_key_id": "[SCRUBBED]",
+    "email": "user@example.com"
+  }
+}

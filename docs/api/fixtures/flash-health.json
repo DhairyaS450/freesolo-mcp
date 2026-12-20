@@ -1,0 +1,25 @@
+{
+  "name": "flash-health",
+  "request": {
+    "method": "GET",
+    "host": "flash.freesolo.co",
+    "path": "/v1/health"
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "response": {
+    "ok": true,
+    "service": "flash",
+    "version": "1.5.102",
+    "capabilities": [
+      "custom_training_v1"
+    ],
+    "control_plane": "leader",
+    "training_providers": [
+      "modal",
+      "spot"
+    ]
+  }
+}

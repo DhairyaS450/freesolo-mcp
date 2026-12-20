@@ -1,0 +1,138 @@
+{
+  "name": "platform-job-demo",
+  "request": {
+    "method": "GET",
+    "host": "api.freesolo.co",
+    "path": "/api/training/jobs/00000000-0000-4000-8000-000000000004"
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "note": "U3: is the dashboard demo job readable through the API?",
+  "response": {
+    "ok": true,
+    "job": {
+      "jobId": "00000000-0000-4000-8000-000000000004",
+      "projectId": "00000000-0000-4000-8000-000000000003",
+      "trainingTaskId": "00000000-0000-4000-8000-000000000005",
+      "action": "training",
+      "status": "succeeded",
+      "createdAt": "2026-12-17T17:45:47.717+00:00",
+      "startedAt": "2026-12-17T17:45:47.717+00:00",
+      "finishedAt": "2026-12-17T23:45:47.717+00:00",
+      "repoUrl": null,
+      "name": "Support desk",
+      "baseModel": "Qwen/Qwen3.5-4B",
+      "thinking": false,
+      "researcherModel": "gpt-6.3-astra",
+      "priceCents": 7500,
+      "freeRun": false,
+      "includeTraces": false,
+      "prompt": "Train a small model to work the Northstar Goods support desk: verify the customer, look up orders, and handle cancellations, returns, exchanges and address changes with the desk's tools, following the support policy. It verifies the customer's identity before anything else and gets an explicit yes before any change to an order.",
+      "datasetUploads": [],
+      "environmentSlug": null,
+      "result": {
+        "runs": [
+          {
+            "score": 0.62,
+            "state": "done",
+            "run_id": "example-support-sft-a",
+            "ended_at": 1797533327,
+            "algorithm": "sft",
+            "scored_at": 1797533747,
+            "started_at": 1797531467,
+            "score_checkpoint": "final"
+          },
+          {
+            "score": 0.48,
+            "state": "done",
+            "run_id": "example-support-sft-h",
+            "ended_at": 1797533507,
+            "algorithm": "sft",
+            "scored_at": 1797533867,
+            "started_at": 1797532007,
+            "score_checkpoint": "final"
+          },
+          {
+            "state": "failed",
+            "run_id": "example-support-grpo-b",
+            "ended_at": 1797536807,
+            "algorithm": "grpo",
+            "started_at": 1797535367
+          },
+          {
+            "score": 0.55,
+            "state": "done",
+            "run_id": "example-support-sft-c",
+            "ended_at": 1797538667,
+            "algorithm": "sft",
+            "scored_at": 1797539027,
+            "started_at": 1797537347,
+            "score_checkpoint": "final"
+          },
+          {
+            "score": 0.58,
+            "state": "done",
+            "run_id": "example-support-grpo-d",
+            "ended_at": 1797540827,
+            "algorithm": "grpo",
+            "scored_at": 1797541187,
+            "started_at": 1797539147,
+            "score_checkpoint": "final"
+          },
+          {
+            "score": 0.71,
+            "state": "done",
+            "run_id": "example-support-sft-e",
+            "ended_at": 1797542867,
+            "algorithm": "sft",
+            "scored_at": 1797543227,
+            "started_at": 1797541307,
+            "score_checkpoint": "final"
+          },
+          "…[fixture cut 3 more items]"
+        ],
+        "status": "succeeded",
+        "summary": "Research finished after 6.0 h and 3.1 of 24 GPU-hours (9 training runs). Final checkpoint: example-support-agent/final.",
+        "end_reason": "finished",
+        "hours_limit": 30,
+        "score_metric": "Held-out conversation pass rate",
+        "checkpoint_id": "example-support-agent/final",
+        "hours_elapsed": 6,
+        "training_open": false,
+        "baseline_score": 0.31,
+        "frontier_model": "gpt-6.3-astra",
+        "frontier_score": 0.78,
+        "gpu_hours_used": 3.1,
+        "active_gpu_count": 0,
+        "gpu_hours_budget": 24,
+        "waiting_gpu_count": 0,
+        "baseline_scored_at": 1797530867,
+        "frontier_scored_at": 1797531047,
+        "remaining_gpu_hours": 20.9
+      },
+      "error": null,
+      "example": [
+        {
+          "role": "system",
+          "content": "You are a support agent for Northstar Goods. Verify the customer's identity first, follow the support policy, and get an explicit yes before any change to an order."
+        },
+        {
+          "role": "user",
+          "content": "{{message}}"
+        }
+      ],
+      "exampleValues": {
+        "message": "Please cancel order #W8841207, I changed my mind."
+      },
+      "exampleTools": null,
+      "exampleSettings": {
+        "max_tokens": 512,
+        "temperature": 0
+      },
+      "message": "Research finished after 6.0 h and 3.1 of 24 GPU-hours (9 training runs). Final checkpoint: example-support-agent/final.",
+      "liveStatus": null
+    }
+  }
+}

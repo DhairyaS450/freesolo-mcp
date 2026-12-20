@@ -1,0 +1,15 @@
+{
+  "name": "freesolo-mcp",
+  "description": "Unofficial, community-built Claude Code plugin for Freesolo. Not affiliated with Freesolo.",
+  "owner": {
+    "name": "DhairyaS450"
+  },
+  "plugins": [
+    {
+      "name": "freesolo",
+      "source": "./plugin",
+      "description": "Train, monitor and deploy Freesolo models from Claude Code. Unofficial, not affiliated with Freesolo.",
+      "category": "development"
+    }
+  ]
+}

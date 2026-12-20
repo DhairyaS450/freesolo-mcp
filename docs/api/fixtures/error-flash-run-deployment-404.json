@@ -1,0 +1,19 @@
+{
+  "name": "error-flash-run-deployment-404",
+  "request": {
+    "method": "GET",
+    "host": "flash.freesolo.co",
+    "path": "/v1/runs/flash-1700000000-00000001/deploy",
+    "query": {
+      "checkpoint_id": "flash-1700000000-00000001/final"
+    }
+  },
+  "status": 404,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "note": "unknown run id",
+  "response": {
+    "detail": "unknown run_id: flash-1700000000-00000001"
+  }
+}

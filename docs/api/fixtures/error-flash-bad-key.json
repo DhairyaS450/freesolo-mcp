@@ -1,0 +1,16 @@
+{
+  "name": "error-flash-bad-key",
+  "request": {
+    "method": "GET",
+    "host": "flash.freesolo.co",
+    "path": "/v1/me"
+  },
+  "status": 401,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "note": "invalid key",
+  "response": {
+    "detail": "invalid or missing API key; log in with `flash login` using your freesolo API key"
+  }
+}

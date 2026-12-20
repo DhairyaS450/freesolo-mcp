@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "freesolo": {
+      "command": "npx",
+      "args": ["-y", "freesolo-mcp"],
+      "env": {
+        "FREESOLO_API_KEY": "${FREESOLO_API_KEY:-}"
+      }
+    }
+  }
+}

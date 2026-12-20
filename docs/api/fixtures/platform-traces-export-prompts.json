@@ -1,0 +1,33 @@
+{
+  "name": "platform-traces-export-prompts",
+  "request": {
+    "method": "GET",
+    "host": "api.freesolo.co",
+    "path": "/api/traces/export",
+    "query": {
+      "project_id": "00000000-0000-4000-8000-000000000003",
+      "limit": "3",
+      "format": "prompts"
+    }
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "response": {
+    "records": [
+      {
+        "input": "[text, 228 chars]"
+      },
+      {
+        "input": "[text, 236 chars]"
+      },
+      {
+        "input": "[text, 207 chars]"
+      }
+    ],
+    "traces": 3,
+    "skipped": 0,
+    "format": "prompts"
+  }
+}

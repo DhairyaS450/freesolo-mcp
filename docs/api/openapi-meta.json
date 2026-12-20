@@ -1,0 +1,17 @@
+{
+  "fetchedAt": "2026-12-20T17:05:00.919Z",
+  "flash": {
+    "url": "https://flash.freesolo.co/openapi.json",
+    "file": "openapi-flash.json",
+    "version": "1.5.102",
+    "paths": 24,
+    "sha256": "7db633c53e0928f8a93532390d99a74644d8465d8dcafb2a53f64f88b7c79335"
+  },
+  "platform": {
+    "url": "https://api.freesolo.co/openapi.json",
+    "file": "openapi-platform.json",
+    "version": "0.1.0",
+    "paths": 63,
+    "sha256": "e589cb2ed23c67b6788fce57aff39e83c61fa8878ebe20aebdb670a376064d75"
+  }
+}

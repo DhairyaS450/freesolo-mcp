@@ -1,0 +1,19 @@
+{
+  "name": "platform-job-deploy-dry-run",
+  "request": {
+    "method": "POST",
+    "host": "api.freesolo.co",
+    "path": "/api/training/jobs/00000000-0000-4000-8000-000000000004/deploy",
+    "body": {
+      "dryRun": true
+    }
+  },
+  "status": 404,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "note": "Dry run. Checks the checkpoint without deploying.",
+  "response": {
+    "detail": "The deployment service doesn't know this run."
+  }
+}

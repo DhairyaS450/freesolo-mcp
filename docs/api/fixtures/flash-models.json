@@ -1,0 +1,230 @@
+{
+  "name": "flash-models",
+  "request": {
+    "method": "GET",
+    "host": "flash.freesolo.co",
+    "path": "/v1/models"
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "response": {
+    "models": [
+      {
+        "id": "Qwen/Qwen3.5-0.8B",
+        "display_name": "Qwen3.5 0.8B",
+        "params": "0.873438784B",
+        "algos": [
+          "sft",
+          "grpo",
+          "custom"
+        ],
+        "min_vram_gb": 24,
+        "params_b": 0.873438784,
+        "quant": "bf16",
+        "recommended_gpu": "L40S",
+        "grpo_min_vram_gb": 48,
+        "sft_min_vram_gb": 0,
+        "sleep_unsupported": false,
+        "notes": "Text-only BF16 LoRA SFT/GRPO. Hosted serving uses L4; no thinking mode.",
+        "min_disk_gb": 70,
+        "serving": {
+          "gpu": "L4",
+          "max_loras": 4,
+          "max_cpu_loras": 4,
+          "max_lora_rank": 64,
+          "max_model_len": 262144,
+          "serve_model_id": "Qwen/Qwen3.5-0.8B",
+          "max_num_seqs": 8,
+          "tensor_parallel_size": 1,
+          "gpu_memory_utilization": 0.9
+        },
+        "thinking": "none",
+        "vocab_size": 248320,
+        "active_params_b": 0,
+        "num_layers": 24,
+        "hidden_size": 1024
+      },
+      {
+        "id": "Qwen/Qwen3.5-0.8B-Base",
+        "display_name": "Qwen3.5 0.8B Base (pretrained)",
+        "params": "0.873438784B",
+        "algos": [
+          "sft",
+          "grpo",
+          "custom"
+        ],
+        "min_vram_gb": 24,
+        "params_b": 0.873438784,
+        "quant": "bf16",
+        "recommended_gpu": "L40S",
+        "grpo_min_vram_gb": 48,
+        "sft_min_vram_gb": 0,
+        "sleep_unsupported": false,
+        "notes": "Pretrained-only Qwen3.5 0.8B; text-only BF16 LoRA SFT/GRPO. Uses its own weights and tokenizer, not the post-trained 0.8B; instruction following is not post-trained. Hosted serving uses L4; no thinking mode.",
+        "min_disk_gb": 70,
+        "serving": {
+          "gpu": "L4",
+          "max_loras": 4,
+          "max_cpu_loras": 4,
+          "max_lora_rank": 64,
+          "max_model_len": 262144,
+          "serve_model_id": "Qwen/Qwen3.5-0.8B-Base",
+          "max_num_seqs": 8,
+          "tensor_parallel_size": 1,
+          "gpu_memory_utilization": 0.9
+        },
+        "thinking": "none",
+        "vocab_size": 248320,
+        "active_params_b": 0,
+        "num_layers": 24,
+        "hidden_size": 1024
+      },
+      {
+        "id": "Qwen/Qwen3.5-4B",
+        "display_name": "Qwen3.5 4B",
+        "params": "4.659865088B",
+        "algos": [
+          "sft",
+          "grpo",
+          "custom"
+        ],
+        "min_vram_gb": 48,
+        "params_b": 4.659865088,
+        "quant": "bf16",
+        "recommended_gpu": "H100",
+        "grpo_min_vram_gb": 80,
+        "sft_min_vram_gb": 48,
+        "sleep_unsupported": false,
+        "notes": "Text-only BF16 LoRA SFT/GRPO. Hosted serving uses L40S.",
+        "min_disk_gb": 96,
+        "serving": {
+          "gpu": "L40S",
+          "max_loras": 4,
+          "max_cpu_loras": 4,
+          "max_lora_rank": 64,
+          "max_model_len": 262144,
+          "serve_model_id": "Qwen/Qwen3.5-4B",
+          "max_num_seqs": 8,
+          "tensor_parallel_size": 1,
+          "gpu_memory_utilization": 0.9
+        },
+        "thinking": "hybrid",
+        "vocab_size": 248320,
+        "active_params_b": 0,
+        "num_layers": 32,
+        "hidden_size": 2560
+      },
+      {
+        "id": "Qwen/Qwen3.5-9B",
+        "display_name": "Qwen3.5 9B",
+        "params": "9.7B",
+        "algos": [
+          "sft",
+          "grpo",
+          "custom"
+        ],
+        "min_vram_gb": 48,
+        "params_b": 9.7,
+        "quant": "bf16",
+        "recommended_gpu": "H100",
+        "grpo_min_vram_gb": 80,
+        "sft_min_vram_gb": 0,
+        "sleep_unsupported": false,
+        "notes": "bf16 LoRA. ~19 GB of weights; SFT fits a 48 GB card, while colocated GRPO (two bf16 copies + KV + the 248k-vocab fp32 logits) needs an 80 GB-class card (grpo_min_vram_gb floor).",
+        "min_disk_gb": 124,
+        "serving": {
+          "gpu": "H100",
+          "max_loras": 16,
+          "max_cpu_loras": 16,
+          "max_lora_rank": 128,
+          "max_model_len": 262144,
+          "serve_model_id": "Freesolo-Co/Qwen3.5-9B-FP8",
+          "max_num_seqs": 16,
+          "tensor_parallel_size": 1,
+          "gpu_memory_utilization": 0.9,
+          "image_limit": 32
+        },
+        "thinking": "hybrid",
+        "vocab_size": 248320,
+        "active_params_b": 0,
+        "num_layers": 32,
+        "hidden_size": 4096
+      },
+      {
+        "id": "Qwen/Qwen3.5-9B-Base",
+        "display_name": "Qwen3.5 9B Base (pretrained)",
+        "params": "9.7B",
+        "algos": [
+          "sft",
+          "grpo",
+          "custom"
+        ],
+        "min_vram_gb": 48,
+        "params_b": 9.7,
+        "quant": "bf16",
+        "recommended_gpu": "H100",
+        "grpo_min_vram_gb": 80,
+        "sft_min_vram_gb": 0,
+        "sleep_unsupported": false,
+        "notes": "Pretrained-only Qwen3.5 9B; bf16 LoRA SFT/GRPO. Uses its own weights and tokenizer, not the post-trained 9B. Native chat/thinking formatting is available for fine-tuning; instruction following and reasoning are not post-trained. Hosted FP8 serving on H100; customer-owned BF16 serving on H100.",
+        "min_disk_gb": 124,
+        "serving": {
+          "gpu": "H100",
+          "max_loras": 16,
+          "max_cpu_loras": 64,
+          "max_lora_rank": 64,
+          "max_model_len": 262144,
+          "serve_model_id": "Qwen/Qwen3.5-9B-Base",
+          "max_num_seqs": 32,
+          "tensor_parallel_size": 1,
+          "gpu_memory_utilization": 0.9,
+          "image_limit": 32
+        },
+        "thinking": "hybrid",
+        "vocab_size": 248320,
+        "active_params_b": 0,
+        "num_layers": 32,
+        "hidden_size": 4096
+      },
+      {
+        "id": "Qwen/Qwen3.8-27B",
+        "display_name": "Qwen3.8 27B",
+        "params": "27.781427952B dense (multimodal VL, hybrid GDN)",
+        "algos": [
+          "sft",
+          "grpo",
+          "custom"
+        ],
+        "min_vram_gb": 80,
+        "params_b": 27.781427952,
+        "quant": "bf16",
+        "recommended_gpu": "H100",
+        "grpo_min_vram_gb": 142,
+        "sft_min_vram_gb": 80,
+        "sleep_unsupported": false,
+        "notes": "Dense 27.781427952B multimodal VL checkpoint with image-capable bf16 LoRA training. SFT fits the 80GB A100 (~55.6GB weights); colocated GRPO needs the B200 (trainer + vLLM rollout = two copies). Hosted serving runs the official FP8 checkpoint on H100.",
+        "min_disk_gb": 232,
+        "serving": {
+          "gpu": "H100",
+          "max_loras": 16,
+          "max_cpu_loras": 16,
+          "max_lora_rank": 64,
+          "max_model_len": 262144,
+          "serve_model_id": "Qwen/Qwen3.8-27B-FP8",
+          "max_num_seqs": 8,
+          "tensor_parallel_size": 1,
+          "gpu_memory_utilization": 0.9,
+          "image_limit": 32
+        },
+        "thinking": "hybrid",
+        "vocab_size": 248320,
+        "active_params_b": 0,
+        "num_layers": 64,
+        "hidden_size": 5120
+      },
+      "…[fixture cut 1 more items]"
+    ]
+  }
+}

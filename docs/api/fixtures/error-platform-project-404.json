@@ -1,0 +1,16 @@
+{
+  "name": "error-platform-project-404",
+  "request": {
+    "method": "GET",
+    "host": "api.freesolo.co",
+    "path": "/api/projects/00000000-0000-4000-8000-000000000014"
+  },
+  "status": 404,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "note": "unknown project id",
+  "response": {
+    "detail": "project not found"
+  }
+}

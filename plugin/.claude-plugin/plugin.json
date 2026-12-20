@@ -1,0 +1,13 @@
+{
+  "name": "freesolo",
+  "displayName": "Freesolo (unofficial)",
+  "version": "0.1.0",
+  "description": "Unofficial Freesolo tools for Claude Code. Bundles the freesolo-mcp server, a training skill, an environment-building skill, and the status and train commands. Not affiliated with Freesolo.",
+  "author": {
+    "name": "DhairyaS450"
+  },
+  "homepage": "https://github.com/DhairyaS450/freesolo-mcp",
+  "repository": "https://github.com/DhairyaS450/freesolo-mcp",
+  "license": "Apache-2.0",
+  "keywords": ["freesolo", "flash", "mcp", "fine-tuning", "training", "agent-training"]
+}

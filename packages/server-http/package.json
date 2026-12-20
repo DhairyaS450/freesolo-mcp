@@ -1,0 +1,28 @@
+{
+  "name": "@freesolo-mcp/server-http",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hosted Streamable HTTP server for freesolo-mcp. Web-standard Request to Response.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "vercel-build": "tsup",
+    "dev": "tsx src/dev-server.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@freesolo-mcp/core": "workspace:*",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  }
+}

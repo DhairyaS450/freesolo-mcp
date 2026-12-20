@@ -1,0 +1,15 @@
+{
+  "name": "flash-envs",
+  "request": {
+    "method": "GET",
+    "host": "flash.freesolo.co",
+    "path": "/v1/envs"
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "response": {
+    "environments": []
+  }
+}

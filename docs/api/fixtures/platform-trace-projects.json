@@ -1,0 +1,21 @@
+{
+  "name": "platform-trace-projects",
+  "request": {
+    "method": "GET",
+    "host": "api.freesolo.co",
+    "path": "/api/traces/projects"
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "response": {
+    "projects": [
+      {
+        "id": "00000000-0000-4000-8000-000000000003",
+        "name": "example-project-1",
+        "updated_at": "2026-12-18T23:45:33.228912+00:00"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vercel/
+.DS_Store
+Thumbs.db
+
+# Secrets. The API key lives only in the FREESOLO_API_KEY environment variable.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.npmrc
+
+# Raw, unscrubbed probe output never gets committed. Only docs/api/fixtures/ does.
+.probe-raw/
+*.log
+
+# Output of the drift check.
+drift-report.md
+
+# Local tool settings.
+.claude/

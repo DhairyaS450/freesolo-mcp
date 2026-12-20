@@ -1,0 +1,38 @@
+{
+  "name": "platform-job-quote-dry-run-27b",
+  "request": {
+    "method": "POST",
+    "host": "api.freesolo.co",
+    "path": "/api/training/jobs",
+    "body": {
+      "action": "training",
+      "projectId": "00000000-0000-4000-8000-000000000003",
+      "prompt": "Dry-run price check from the freesolo-mcp Phase 0 probe. Classify a customer support message into one of: billing, bug, how-to, other.",
+      "baseModel": "Qwen/Qwen3.8-27B",
+      "dryRun": true
+    }
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "note": "Dry run on the larger model, to read the second price tier.",
+  "response": {
+    "ok": true,
+    "dryRun": true,
+    "trainingTaskId": "00000000-0000-4000-8000-000000000005",
+    "environment": null,
+    "quote": {
+      "priceCents": 0,
+      "listPriceCents": 10000,
+      "freeRun": true,
+      "affordable": true,
+      "credits": {
+        "balanceCents": 0,
+        "hasCard": true,
+        "autoTopupEnabled": false,
+        "autoTopupAmountCents": 0
+      }
+    }
+  }
+}

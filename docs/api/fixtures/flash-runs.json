@@ -1,0 +1,15 @@
+{
+  "name": "flash-runs",
+  "request": {
+    "method": "GET",
+    "host": "flash.freesolo.co",
+    "path": "/v1/runs"
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "response": {
+    "runs": []
+  }
+}

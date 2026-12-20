@@ -1,0 +1,36 @@
+{
+  "name": "platform-traces-export-records",
+  "request": {
+    "method": "GET",
+    "host": "api.freesolo.co",
+    "path": "/api/traces/export",
+    "query": {
+      "project_id": "00000000-0000-4000-8000-000000000003",
+      "limit": "3",
+      "format": "records"
+    }
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "response": {
+    "records": [
+      {
+        "input": "[text, 228 chars]",
+        "output": "[text, 78 chars]"
+      },
+      {
+        "input": "[text, 236 chars]",
+        "output": "[text, 91 chars]"
+      },
+      {
+        "input": "[text, 207 chars]",
+        "output": "[text, 107 chars]"
+      }
+    ],
+    "traces": 3,
+    "skipped": 0,
+    "format": "records"
+  }
+}

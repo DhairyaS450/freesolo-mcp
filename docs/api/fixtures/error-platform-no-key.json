@@ -1,0 +1,16 @@
+{
+  "name": "error-platform-no-key",
+  "request": {
+    "method": "GET",
+    "host": "api.freesolo.co",
+    "path": "/api/auth/verify"
+  },
+  "status": 401,
+  "headers": {
+    "content-type": "application/json"
+  },
+  "note": "no Authorization header",
+  "response": {
+    "detail": "Unauthorized"
+  }
+}
