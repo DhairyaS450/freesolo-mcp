@@ -4,7 +4,7 @@ An MCP server and Claude Code plugin for [Freesolo](https://freesolo.co): check 
 
 **Unofficial. Community-built. Not affiliated with, endorsed by, or supported by Freesolo.** It calls the same public API routes that Freesolo's own open-source `flash` CLI calls. If Freesolo asks for a rename or a change, it will happen.
 
-> Status: pre-release. The npm package `freesolo-mcp` and the hosted server are not published yet. Until they are, run it from this repository (see [Development](#development-and-testing)).
+> Status: first release, 0.1.0. The npm package is [`freesolo-mcp`](https://www.npmjs.com/package/freesolo-mcp) and the hosted server is `https://freesolo-mcp.vercel.app`.
 
 ## Quickstart
 
