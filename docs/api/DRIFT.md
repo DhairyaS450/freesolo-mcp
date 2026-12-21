@@ -24,6 +24,7 @@ Each entry: what the PRD said, what is true, what this project does about it. Al
 | 12 | Send `X-Freesolo-Org-Id` and `X-Freesolo-Project-Id` if needed (7.2). | Not needed. Honored only for Freesolo's internal key. | Never sent. |
 | 13 | There is an undeploy tool for checkpoints (10.5). | Only for manual Flash runs. No API route undeploys an Agent Training checkpoint. | `freesolo_undeploy_checkpoint` explains this on a Flash 404 and points to the dashboard. |
 | 14 | The demo job may be a UI-only fixture (U3). | It is readable through the API but cannot be deployed. | Used as a read fixture. Deploy tools explain the 404. |
+| 14a | Job scores and progress are in the job's `result` (10.2). Found 2026-12-21 on the Phase 4 job. | `result` is `null` until the job ends. While it runs, progress and scores are a JSON string in `liveStatus`, also sent as `message`. | Since 0.1.1, `freesolo_get_training_job` reads scores and progress from `liveStatus` (or `message`) while the job runs, and never shows the raw object. |
 
 ## MCP SDK, clients and hosting
 

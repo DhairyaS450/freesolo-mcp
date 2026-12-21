@@ -1,6 +1,6 @@
 {
   "name": "@freesolo-mcp/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "API client, guardrails and tool definitions for freesolo-mcp. No transport code.",
   "license": "Apache-2.0",

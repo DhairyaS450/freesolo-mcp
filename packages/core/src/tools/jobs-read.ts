@@ -29,10 +29,13 @@ import {
   jobIdInput,
   jobLine,
   jobScores,
+  jobStatusText,
   LIVE_JOB_STATUSES,
+  type LiveProgress,
   needsAttention,
   priceLabel,
   projectIdInput,
+  readLiveProgress,
   readOnlyNote,
   records,
   redacted,
@@ -324,6 +327,41 @@ function scoreText(value: number): string {
   return String(Number(value.toFixed(4)));
 }
 
+/** "12.4 of 30" or "12.4". */
+function ofText(used: number | undefined, limit: number | undefined): string | undefined {
+  if (used === undefined) return undefined;
+  const round = (value: number) => String(Number(value.toFixed(1)));
+  return limit === undefined ? round(used) : `${round(used)} of ${round(limit)}`;
+}
+
+/** Counts of the job's runs by state, from the live progress. */
+function runCounts(live: LiveProgress): { total: number; scored: number; running: number } {
+  return {
+    total: live.runs.length,
+    scored: live.runs.filter((run) => typeof run.score === 'number').length,
+    running: live.runs.filter((run) => run.state === 'running').length,
+  };
+}
+
+/** "Progress: 12.4 of 30 hours, 12.4 of 24 GPU hours, 3 GPUs active. Runs: 20 (17 scored, 3 running)." */
+function progressSentence(live: LiveProgress): string | undefined {
+  const hours = ofText(live.hours_elapsed, live.hours_limit);
+  const gpu = ofText(live.gpu_hours_used, live.gpu_hours_budget);
+  const parts = [
+    hours && `${hours} hours`,
+    gpu && `${gpu} GPU hours`,
+    live.active_gpus !== undefined && `${plural(live.active_gpus, 'GPU')} active`,
+  ].filter(Boolean);
+  const counts = runCounts(live);
+  const runs = counts.total
+    ? `Runs: ${counts.total} (${counts.scored} scored, ${counts.running} running).`
+    : undefined;
+  if (!parts.length && !runs) return undefined;
+  return [parts.length ? `Progress: ${parts.join(', ')}.` : undefined, runs]
+    .filter(Boolean)
+    .join(' ');
+}
+
 /** "Ran 6 hours, finished <time>.", "Running for 2 hours.", "Queued for 5 minutes." */
 function elapsedSentence(job: Job, status: string, nowMs: number): string | undefined {
   const start = job.startedAt ?? job.createdAt;
@@ -438,7 +476,8 @@ const getTrainingJob = defineTool({
     'Show the status digest of one Agent Training job. Use it to check progress, to see whether the job ' +
     'is waiting on the user, and to read scores and the delivered checkpoint. ' +
     'It returns status, base model, price, elapsed time, whether the job needs attention (blocked, or the ' +
-    'training agent asked a question), scores (untrained, frontier, best so far), the newest activity rows, ' +
+    'training agent asked a question), scores (untrained, frontier, best so far), progress while it runs ' +
+    '(hours and GPU hours used, runs, current step), the newest activity rows, ' +
     'and one suggested next tool. Costs nothing. It does not wait for the job, so call it again later to ' +
     `see progress. ${UNTRUSTED_DESCRIPTION}`,
   class: 'read',
@@ -484,8 +523,13 @@ const getTrainingJob = defineTool({
     const status = str(job.status) ?? 'unknown';
     const result = asObject(job.result);
     const checkpointId = str(result.checkpoint_id);
-    const attention = needsAttention(job, messages);
-    const scores = jobScores(job);
+    // Live progress is parsed from the job as it was sent, then redacted (see readLiveProgress).
+    const view = readLiveProgress(ctx, jobAsSent);
+    const attention = needsAttention(job, messages, view);
+    const scores = jobScores(job, view.live);
+    // Freesolo keeps live progress after the job ends too. It is shown only while it runs,
+    // because the finished result is the record then.
+    const live = FINISHED_JOB_STATUSES.has(status) ? undefined : view.live;
     const next = digestNextStep(ctx, status, attention, checkpointId);
     // A blocked job already shows its error as the blocking reason.
     const jobError = status === 'blocked' ? undefined : str(job.error);
@@ -528,20 +572,32 @@ const getTrainingJob = defineTool({
       before.push('Needs attention: no.');
     }
 
-    // c. Scores.
+    // c. Scores. The numbers are plain. The metric and model names come from the job, and the
+    // metric is written by the training agent, so they go in a data block.
     const scoreParts = [
       scores.untrained === undefined ? undefined : `untrained ${scoreText(scores.untrained)}`,
-      scores.frontier === undefined
-        ? undefined
-        : `frontier ${scoreText(scores.frontier)}${
-            scores.frontier_model ? ` (${oneLine(scores.frontier_model, 40)})` : ''
-          }`,
+      scores.frontier === undefined ? undefined : `frontier ${scoreText(scores.frontier)}`,
       scores.best === undefined ? undefined : `best so far ${scoreText(scores.best)}`,
     ].filter(Boolean);
     if (scoreParts.length) {
-      before.push(
-        `Scores${scores.metric ? ` (${oneLine(scores.metric, 60)})` : ''}: ${scoreParts.join(', ')}.`,
-      );
+      before.push(`Scores: ${scoreParts.join(', ')}.`);
+      const labels = [
+        scores.metric && `metric: ${oneLine(scores.metric, 60)}`,
+        scores.frontier_model && `frontier model: ${oneLine(scores.frontier_model, 80)}`,
+      ].filter(Boolean);
+      if (labels.length) {
+        before.push(untrustedBlock('score metric and frontier model', labels.join('; ')));
+      }
+    }
+
+    // Progress while the job runs: time and GPU budget, runs, and the agent's current step.
+    if (live) {
+      const progress = progressSentence(live);
+      if (progress) before.push(progress);
+      // A blocked job can already show the same step as its blocking reason.
+      if (live.text && !(attention.needs_attention && attention.detail === live.text)) {
+        before.push(untrustedBlock('current step of the training agent', oneLine(live.text, 200)));
+      }
     }
 
     // d. Delivered checkpoint, once the job has finished.
@@ -595,7 +651,7 @@ const getTrainingJob = defineTool({
     }
 
     const latest = messages.at(-1);
-    const statusMessage = str(job.message);
+    const statusMessage = jobStatusText(job, view);
     const shrunkResult = shrinkToBudget(result, RESULT_DATA_BUDGET);
     const rest = {
       job: {
@@ -623,10 +679,25 @@ const getTrainingJob = defineTool({
         untrained: scores.untrained ?? null,
         frontier: scores.frontier ?? null,
         best: scores.best ?? null,
-        metric: short(scores.metric, 60),
-        frontier_model: short(scores.frontier_model, 80),
+        metric: scores.metric ? untrustedData('score metric', short(scores.metric, 60)) : null,
+        frontier_model: scores.frontier_model
+          ? untrustedData('frontier model', short(scores.frontier_model, 80))
+          : null,
       },
       checkpoint_id: short(checkpointId, CHECKPOINT_CHARS),
+      progress: live
+        ? {
+            hours_elapsed: live.hours_elapsed ?? null,
+            hours_limit: live.hours_limit ?? null,
+            gpu_hours_used: live.gpu_hours_used ?? null,
+            gpu_hours_budget: live.gpu_hours_budget ?? null,
+            active_gpus: live.active_gpus ?? null,
+            runs: runCounts(live),
+            current_step: live.text
+              ? untrustedData('current step of the training agent', cut(live.text, 300))
+              : null,
+          }
+        : null,
       // The result holds text written by the training agent, such as its summary. So the
       // whole object is labeled as data.
       result:

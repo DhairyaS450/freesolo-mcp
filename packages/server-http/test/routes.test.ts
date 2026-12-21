@@ -289,7 +289,7 @@ describe('GET /health', () => {
     expect(response.headers.get('content-type')).toContain('application/json');
     expect(await response.json()).toEqual({
       name: 'freesolo-mcp',
-      version: '0.1.0',
+      version: '0.1.1',
       ok: true,
       flash: { ok: true, version: '1.5.102' },
       confirmation_secret: 'configured',
@@ -312,7 +312,7 @@ describe('GET /health', () => {
     const body = await response.json();
     expect(body).toMatchObject({
       name: 'freesolo-mcp',
-      version: '0.1.0',
+      version: '0.1.1',
       ok: false,
       flash: { ok: false, version: null },
     });

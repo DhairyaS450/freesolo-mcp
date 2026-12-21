@@ -4863,6 +4863,52 @@ describe('freesolo_stop_training_job', () => {
     },
   );
 
+  it('shows the agent step, not raw progress JSON, and redacts it before the cut', async () => {
+    // The live progress object, with a key placed so that a cut at 300 characters would
+    // split it if the text were cut before it is redacted.
+    const progress = JSON.stringify({
+      text: `${'a'.repeat(289)} ${TEST_KEY} rest`,
+      turn: 0,
+      hours_elapsed: 1,
+      runs: [],
+    });
+    const { ctx } = makeContext({
+      [GET_JOB]: { json: existingJob('running') },
+      [STOP]: {
+        json: existingJob('user_stopped', {
+          liveStatus: progress,
+          message: progress,
+          result: null,
+        }),
+      },
+    });
+    const result = await callTool(ctx, STOP_TOOL, { job_id: JOB_ID });
+    const text = textOf(result);
+    expect(text).toContain('<<<UNTRUSTED_DATA status message from Freesolo');
+    expect(text).not.toContain('"turn"');
+    const shown = JSON.stringify(result);
+    expect(shown).not.toContain('fslo_');
+    expect(shown).not.toContain(TEST_KEY.slice(0, 12));
+    const message = (dataOf(result) as { api_message: { content: string } }).api_message.content;
+    expect(message.startsWith('a'.repeat(289))).toBe(true);
+  });
+
+  it('redacts the status and checkpoint of the answer before they are cut', async () => {
+    const { ctx } = makeContext({
+      [GET_JOB]: { json: existingJob('running') },
+      [STOP]: {
+        json: existingJob('user_stopped', {
+          status: `${'s'.repeat(28)}${TEST_KEY}`,
+          result: { checkpoint_id: `${'c'.repeat(148)}${TEST_KEY}` },
+        }),
+      },
+    });
+    const result = await callTool(ctx, STOP_TOOL, { job_id: JOB_ID });
+    const shown = JSON.stringify(result);
+    expect(shown).not.toContain('fslo_');
+    expect(shown).not.toContain(TEST_KEY.slice(0, 12));
+  });
+
   it('reports a delivered checkpoint only when Freesolo names one', async () => {
     const { ctx } = makeContext({
       [GET_JOB]: { json: existingJob('running') },

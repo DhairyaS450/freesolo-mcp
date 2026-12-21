@@ -146,6 +146,14 @@ export interface RedactDeepOptions {
    */
   clean?: (text: string) => string;
   /**
+   * Whether `clean` also runs on object keys. Default true, for output. Pass false for input a
+   * tool will still read: a cleaned key can turn into the name of a real field, and the later
+   * key would then replace that field's value. With false, a key keeps its own characters
+   * unless its cleaned form holds a secret: then the redacted cleaned form is used, because
+   * redacting the raw key would miss a secret split by a hidden character.
+   */
+  cleanKeys?: boolean;
+  /**
    * Arrays and objects nested deeper than this are replaced with `TOO_DEEP`. The value at the
    * top is level 1. Without it nothing is cut.
    */
@@ -171,9 +179,18 @@ interface Frame {
  * cannot run it out of stack. A key such as `__proto__` stays an ordinary key of the copy.
  */
 export function redactDeep<T>(value: T, secrets: Secrets = [], options: RedactDeepOptions = {}): T {
-  const { clean } = options;
+  const { clean, cleanKeys = true } = options;
   const maxDepth = options.maxDepth ?? Number.POSITIVE_INFINITY;
   const text = (input: string) => redact(clean ? clean(input) : input, secrets);
+  const keyText =
+    cleanKeys || !clean
+      ? text
+      : (input: string) => {
+          const cleaned = clean(input);
+          const redacted = redact(cleaned, secrets);
+          // The marker in a redacted key means it cannot be the name of a real field.
+          return redacted !== cleaned ? redacted : redact(input, secrets);
+        };
   // Only the objects on the path from the root to the current node. A node leaves the
   // set when its children are done, so a shared object is not mistaken for a cycle.
   const ancestors = new WeakSet<object>();
@@ -207,7 +224,7 @@ export function redactDeep<T>(value: T, secrets: Secrets = [], options: RedactDe
       continue;
     }
     const key = keys[index] as string;
-    Object.defineProperty(copy, text(key), {
+    Object.defineProperty(copy, keyText(key), {
       value: visit((node as Record<string, unknown>)[key], frame.depth + 1),
       enumerable: true,
       writable: true,

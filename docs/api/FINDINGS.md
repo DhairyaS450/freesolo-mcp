@@ -108,3 +108,13 @@ Two routes are scoped more tightly than the PRD implied: environment files (own 
 - Percent-encoding the environment id into one path part works (`n-a%2Fexample%2Fexample`). The raw form with slashes gives the same answer.
 - Dataset upload (**source**): `POST /api/training/datasets/upload-url` with `{projectId, fileName, size}` gives `{uploadUrl, path}`. The bytes go to `uploadUrl` with `PUT`, `Content-Type: application/octet-stream`, and no Authorization header.
 - Both dry runs returned the same `trainingTaskId`. Whether a dry run creates a task row is not known. No job was created.
+
+## Phase 4. One real job (CI triage, free run, 21 Dec 2026)
+
+**Live.** One Agent Training job was started on the account's free run, at $0.00 (list price $75). What it showed:
+
+- **Progress is not in `result` while a job runs.** `result` stays `null` until the job ends. Progress comes as a JSON string in `liveStatus`, and the same string is also sent as `message`. Its fields: `text` (the agent's current step), `turn`, `hours_elapsed`, `hours_limit`, `gpu_hours_used`, `gpu_hours_budget`, `remaining_gpu_hours`, `refunded_gpu_hours`, `active_gpu_count`, `waiting_gpu_count`, `training_open`, `checkpoint_id`, `runs` (each with `run_id`, `state`, `algorithm`, `started_at`, and once scored `score`, `scored_at`, `score_checkpoint`, `ended_at`), `score_metric`, `baseline_score`, `baseline_scored_at`, `frontier_score`, `frontier_scored_at`, `frontier_model`.
+- Release 0.1.0 read scores only from `result`, so `freesolo_get_training_job` showed no scores while a job ran, and showed the raw JSON as the status message. 0.1.1 reads `liveStatus` (or `message`) for scores, adds a progress line, and shows the agent's current step instead of the raw object. The finished `result` still wins once the job ends.
+- How 0.1.1 reads progress: it parses the object as Freesolo sent it, then removes the key from the parsed object, then shortens text. Removing the key first could break the JSON, because a step that ends in an `Authorization` header loses its closing quote. The metric and model names are written by the job, so 0.1.1 shows them in a data block, not in the plain Scores line. For a blocked job, the agent's own message is the blocking reason; the current step is used only when nothing else says why.
+- Limits seen on this job: `hours_limit` 30 and `gpu_hours_budget` 24 for Qwen3.5-4B. The earlier demo job ended after about 6 hours. This one was still training after 12, with 20 runs, so the 6 hours in the PRD is not a fixed length.
+- The untrained baseline and the frontier model both scored 0 on this job's metric (macro F1 over nine labels). The trained runs scored between 0.76 and 0.88.

@@ -229,7 +229,8 @@ describe('tag characters never reach a result', () => {
       expect(JSON.stringify(result), name).not.toMatch(TAGS);
     }
     const job = await callTool(ctx, 'freesolo_get_training_job', { job_id: JOB_ID });
-    expect(textOf(job)).toContain('Scores (pass@1): untrained 0.4, frontier 0.7 (gpt)');
+    expect(textOf(job)).toContain('Scores: untrained 0.4, frontier 0.7, best so far 0.6.');
+    expect(textOf(job)).toContain('metric: pass@1; frontier model: gpt');
   });
 
   it('in an error result', async () => {

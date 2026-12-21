@@ -24,7 +24,7 @@ export const PROD_SERVE_URL = 'https://serve.freesolo.co';
 export const DASHBOARD_URL = 'https://gym.freesolo.co';
 
 export const PACKAGE_NAME = 'freesolo-mcp';
-export const PACKAGE_VERSION = '0.1.0';
+export const PACKAGE_VERSION = '0.1.1';
 export const USER_AGENT = `${PACKAGE_NAME}/${PACKAGE_VERSION} (unofficial; +https://github.com/DhairyaS450/freesolo-mcp)`;
 
 export interface CoreConfig {

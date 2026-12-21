@@ -68,8 +68,11 @@ import {
   asObject,
   FINISHED_JOB_STATUSES,
   jobIdInput,
+  jobStatusText,
   LIVE_JOB_STATUSES,
   projectIdInput,
+  readLiveProgress,
+  redacted,
   resolveJobScope,
   str,
 } from './shared.js';
@@ -1961,15 +1964,24 @@ function startTool(withFiles: boolean): AnyToolDef {
 // freesolo_send_job_message, freesolo_stop_training_job, freesolo_resume_training_job
 // ---------------------------------------------------------------------------
 
-/** The status line Freesolo sends with a job, as an untrusted block. Empty when there is none. */
-function apiMessageLines(job: Job): string[] {
-  const message = str(job.message);
-  return message ? [untrustedBlock('status message from Freesolo', oneLine(message, 300))] : [];
+/**
+ * The status line Freesolo sends with a job, redacted before it is cut. When the message is
+ * the live progress object, this is the agent's current step. Undefined when there is none.
+ */
+function apiMessage(ctx: ToolContext, jobAsSent: Job): string | undefined {
+  const message = jobStatusText(redacted(ctx, jobAsSent), readLiveProgress(ctx, jobAsSent));
+  return message === undefined ? undefined : oneLine(message, 300);
 }
 
-function apiMessageData(job: Job): unknown {
-  const message = str(job.message);
-  return message ? untrustedData('job status message', oneLine(message, 300)) : null;
+/** The status line as an untrusted block. Empty when there is none. */
+function apiMessageLines(ctx: ToolContext, jobAsSent: Job): string[] {
+  const message = apiMessage(ctx, jobAsSent);
+  return message ? [untrustedBlock('status message from Freesolo', message)] : [];
+}
+
+function apiMessageData(ctx: ToolContext, jobAsSent: Job): unknown {
+  const message = apiMessage(ctx, jobAsSent);
+  return message ? untrustedData('job status message', message) : null;
 }
 
 const sendJobMessage = defineTool({
@@ -2059,12 +2071,14 @@ const stopTrainingJob = defineTool({
 
     const { scope } = await resolveJobScope(ctx, args.job_id, job);
     const after = await ctx.platform.stopJob(args.job_id, scope);
-    const status = str(after.status) ?? 'unknown';
-    const checkpoint = str(asObject(after.result).checkpoint_id);
+    // Redacted before any field of it is cut.
+    const shown = redacted(ctx, after);
+    const status = str(shown.status) ?? 'unknown';
+    const checkpoint = str(asObject(shown.result).checkpoint_id);
     return {
       text: [
         `Asked Freesolo to stop training job ${args.job_id}. Status before: ${before}. Status now: ${oneLine(status, 40)}.`,
-        ...apiMessageLines(after),
+        ...apiMessageLines(ctx, after),
         checkpoint
           ? `Freesolo reports a delivered checkpoint: ${oneLine(checkpoint, 160)}.`
           : 'The answer from Freesolo does not say whether the work so far is kept. Check with freesolo_get_training_job.',
@@ -2078,7 +2092,7 @@ const stopTrainingJob = defineTool({
         status_before: before,
         status,
         checkpoint_id: checkpoint ?? null,
-        api_message: apiMessageData(after),
+        api_message: apiMessageData(ctx, after),
         next_step: 'freesolo_get_training_job',
       },
     };
@@ -2138,14 +2152,15 @@ const resumeTrainingJob = defineTool({
 
     const { scope } = await resolveJobScope(ctx, args.job_id, job);
     const after = await ctx.platform.resumeJob(args.job_id, scope, message);
-    const status = str(after.status) ?? 'unknown';
+    // Redacted before any field of it is cut.
+    const status = str(redacted(ctx, after).status) ?? 'unknown';
     return {
       text: [
         `Asked Freesolo to resume training job ${args.job_id}. Status before: ${before}. Status now: ${oneLine(status, 40)}.`,
         message
           ? 'The message was sent with the request.'
           : 'No message was sent with the request.',
-        ...apiMessageLines(after),
+        ...apiMessageLines(ctx, after),
         'Follow progress with freesolo_get_training_job.',
       ].join('\n'),
       data: {
@@ -2156,7 +2171,7 @@ const resumeTrainingJob = defineTool({
         message_sent: message !== undefined,
         status_before: before,
         status,
-        api_message: apiMessageData(after),
+        api_message: apiMessageData(ctx, after),
         next_step: 'freesolo_get_training_job',
       },
     };

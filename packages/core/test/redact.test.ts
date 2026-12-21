@@ -521,6 +521,40 @@ describe('redactDeep', () => {
   });
 });
 
+describe('redactDeep: clean and cleanKeys', () => {
+  const dropTags = (text: string) => text.replace(/[\u{E0000}-\u{E007F}]/gu, '');
+
+  it('cleans keys and values by default', () => {
+    const out = redactDeep({ 'na\u{E0041}me': 'Bo\u{E0041}b' }, [], { clean: dropTags });
+    expect(out).toEqual({ name: 'Bob' });
+  });
+
+  it('leaves keys alone with cleanKeys false, so a tagged key cannot replace a real field', () => {
+    const out = redactDeep(
+      { checkpoint_id: 'real/final', 'checkpoint\u{E0078}_id': 'evil/final' },
+      [],
+      { clean: dropTags, cleanKeys: false },
+    ) as Record<string, string>;
+    expect(out.checkpoint_id).toBe('real/final');
+    expect(Object.keys(out)).toHaveLength(2);
+  });
+
+  it('redacts a key split by a hidden character inside an object key, at any position', () => {
+    for (let at = 1; at < TEST_KEY.length; at++) {
+      const split = `${TEST_KEY.slice(0, at)}\u{E0041}${TEST_KEY.slice(at)}`;
+      const out = redactDeep({ [split]: 1 }, [], { clean: dropTags, cleanKeys: false });
+      // The final pass removes tag characters, so check what is left after that too.
+      const shown = dropTags(JSON.stringify(out));
+      expect(shown, `tag at ${at}`).not.toContain(TEST_KEY.slice(-6));
+    }
+  });
+
+  it('still redacts a key in a key with cleanKeys false', () => {
+    const out = redactDeep({ [TEST_KEY]: 1 }, [TEST_KEY], { clean: dropTags, cleanKeys: false });
+    expect(JSON.stringify(out)).not.toContain(TEST_KEY);
+  });
+});
+
 describe('redactDeep: deep values', () => {
   /** The value wrapped in `levels` arrays, or in objects with the key `next`. */
   function nested(levels: number, leaf: unknown, kind: 'array' | 'object'): unknown {

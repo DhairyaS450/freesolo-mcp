@@ -11,6 +11,7 @@ import { FreesoloError, invalidInput } from '../errors.js';
 import { formatUsd, readCents } from '../format/money.js';
 import { formatElapsed, formatTime } from '../format/time.js';
 import { oneLine, safeStringify } from '../format/truncate.js';
+import { removeTagCharacters } from '../format/untrusted.js';
 import { redact, redactDeep } from '../redact.js';
 import type { AnyToolDef } from './define.js';
 
@@ -114,12 +115,14 @@ export function num(value: unknown): number | undefined {
  * Use the answer as it came only for ids that go into a later request.
  */
 export function redacted<T>(ctx: ToolContext, value: T): T {
-  return redactDeep(value, [ctx.apiKey]);
+  // Tag characters go first, as in the final pass: one inside a key would hide it from the rules.
+  // Object keys keep theirs, so a tagged key cannot become the name of a real field.
+  return redactDeep(value, [ctx.apiKey], { clean: removeTagCharacters, cleanKeys: false });
 }
 
 /** The same for one piece of text, for example a log, a file or an error message. */
 export function redactedText(ctx: ToolContext, text: string): string {
-  return redact(text, [ctx.apiKey]);
+  return redact(removeTagCharacters(text), [ctx.apiKey]);
 }
 
 /**
@@ -268,10 +271,16 @@ export interface Attention {
  *  - the job is still live (queued or running), the newest message is from the agent,
  *    and that message contains a question mark.
  * For a blocked job the detail is the job's own error or message. When it has neither, the
- * agent's last message is used, because that is most likely what the job waits on. This is
+ * agent's last message is used, because that is most likely what the job waits on. The
+ * agent's current step from the live progress is the last choice: it says what the agent
+ * did, not why the job waits. This is
  * to be confirmed against a real question in Phase 4 (docs/api/FINDINGS.md).
  */
-export function needsAttention(job: Job, messages: readonly Json[]): Attention {
+export function needsAttention(
+  job: Job,
+  messages: readonly Json[],
+  view: LiveView = { messageIsProgress: false },
+): Attention {
   const status = str(job.status) ?? '';
   const newest = records(messages)
     .sort((a, b) => String(a.createdAt ?? '').localeCompare(String(b.createdAt ?? '')))
@@ -283,9 +292,10 @@ export function needsAttention(job: Job, messages: readonly Json[]): Attention {
       reason: 'blocked',
       detail:
         str(job.error) ??
-        str(job.message) ??
+        (view.messageIsProgress ? undefined : str(job.message)) ??
         fromAgent ??
         str(asObject(job.result).summary) ??
+        view.live?.text ??
         'The job is blocked and waiting.',
     };
   }
@@ -316,8 +326,105 @@ export function jobLine(job: Job, nowMs: number): string {
   return `${name} | ${status} | ${model} | ${priceLabel(job)}${elapsed ? ` | ${verb} ${elapsed}` : ''} | created ${created} | job_id ${jobId}`;
 }
 
-/** Scores named in a job result: untrained baseline, frontier model, best run so far. */
-export function jobScores(job: Job): {
+/**
+ * Progress of a job that has not finished. Phase 4 found that Freesolo leaves `result`
+ * null until the job ends and sends progress as a JSON string in `liveStatus`. The same
+ * string also arrives in `message`. Every field is optional: anything missing or of the
+ * wrong type is left out, and a string that does not parse gives no progress at all.
+ */
+export interface LiveProgress {
+  /** What the training agent is doing now. Written by the agent, so untrusted. */
+  text?: string;
+  hours_elapsed?: number;
+  hours_limit?: number;
+  gpu_hours_used?: number;
+  gpu_hours_budget?: number;
+  active_gpus?: number;
+  runs: Json[];
+  score_metric?: string;
+  baseline_score?: number;
+  frontier_score?: number;
+  frontier_model?: string;
+}
+
+/** The live progress of a job, and whether its `message` is that same object rather than a sentence. */
+export interface LiveView {
+  live?: LiveProgress;
+  messageIsProgress: boolean;
+  /** When `message` is a progress object: the step written in that object, redacted. */
+  messageStep?: string;
+}
+
+/** Longer than any progress object seen (about 5 KB), short enough to parse cheaply. */
+const LIVE_STATUS_MAX_CHARS = 500_000;
+const LIVE_STATUS_KEYS = ['runs', 'hours_elapsed', 'gpu_hours_used', 'baseline_score', 'turn'];
+
+function parseLiveObject(value: unknown): Json | undefined {
+  let parsed: unknown = value;
+  if (typeof value === 'string') {
+    const text = value.trim();
+    if (!text.startsWith('{') || text.length > LIVE_STATUS_MAX_CHARS) return undefined;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      return undefined;
+    }
+  }
+  if (!isRecord(parsed)) return undefined;
+  return LIVE_STATUS_KEYS.some((key) => key in parsed) ? parsed : undefined;
+}
+
+function toProgress(live: Json): LiveProgress {
+  return {
+    text: str(live.text),
+    hours_elapsed: num(live.hours_elapsed),
+    hours_limit: num(live.hours_limit),
+    gpu_hours_used: num(live.gpu_hours_used),
+    gpu_hours_budget: num(live.gpu_hours_budget),
+    active_gpus: num(live.active_gpu_count),
+    runs: records(live.runs),
+    score_metric: str(live.score_metric),
+    baseline_score: num(live.baseline_score),
+    frontier_score: num(live.frontier_score),
+    frontier_model: str(live.frontier_model),
+  };
+}
+
+/**
+ * Read the live progress from the job exactly as Freesolo sent it, from `liveStatus` or
+ * else `message`, and redact the parsed object before any of its text is cut. Parsing
+ * comes first because redacting the JSON string can break it: a step that ends in
+ * `Authorization: Bearer x` would lose its closing quote.
+ */
+export function readLiveProgress(ctx: ToolContext, jobAsSent: Job): LiveView {
+  const fromMessage = parseLiveObject(jobAsSent.message);
+  const raw = parseLiveObject(jobAsSent.liveStatus) ?? fromMessage;
+  const messageText = fromMessage ? str(fromMessage.text) : undefined;
+  return {
+    live: raw ? redacted(ctx, toProgress(raw)) : undefined,
+    messageIsProgress: fromMessage !== undefined,
+    messageStep: messageText === undefined ? undefined : redactedText(ctx, messageText),
+  };
+}
+
+/**
+ * The job's `message` as plain text. When it holds the live progress object instead of a
+ * sentence, this is the agent's current step from that object, so raw JSON is never shown.
+ * Pass the redacted job.
+ */
+export function jobStatusText(job: Job, view: LiveView): string | undefined {
+  return view.messageIsProgress ? view.messageStep : str(job.message);
+}
+
+/**
+ * Scores of a job: untrained baseline, frontier model, best run so far. The finished
+ * result wins. While the job runs, the live progress gives the same numbers. The metric
+ * and model names are text from the job: show them only inside an untrusted block.
+ */
+export function jobScores(
+  job: Job,
+  live?: LiveProgress,
+): {
   untrained?: number;
   frontier?: number;
   best?: number;
@@ -325,15 +432,21 @@ export function jobScores(job: Job): {
   frontier_model?: string;
 } {
   const result = asObject(job.result);
-  const runScores = asArray(result.runs)
-    .map((run) => num(run.score))
-    .filter((score): score is number => score !== undefined);
-  const best = num(result.best_score) ?? (runScores.length ? Math.max(...runScores) : undefined);
+  // A loop, not Math.max(...scores): a very long run list would overflow the call stack.
+  const bestOf = (runs: Json[]) => {
+    let top: number | undefined;
+    for (const run of runs) {
+      const score = num(run.score);
+      if (score !== undefined && (top === undefined || score > top)) top = score;
+    }
+    return top;
+  };
+  const best = num(result.best_score) ?? bestOf(records(result.runs)) ?? bestOf(live?.runs ?? []);
   return {
-    untrained: num(result.baseline_score),
-    frontier: num(result.frontier_score),
+    untrained: num(result.baseline_score) ?? live?.baseline_score,
+    frontier: num(result.frontier_score) ?? live?.frontier_score,
     best,
-    metric: str(result.score_metric),
-    frontier_model: str(result.frontier_model),
+    metric: str(result.score_metric) ?? live?.score_metric,
+    frontier_model: str(result.frontier_model) ?? live?.frontier_model,
   };
 }
