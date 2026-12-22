@@ -86,7 +86,7 @@ In `.mcp.json`:
 
 ## Demo
 
-A short demo video will be added with the first release.
+The plugin was tested on one real Agent Training job, started from Claude Code on the account's free run. The job trained Qwen3.5-4B to sort failing CI logs into nine causes. It ran for 26.5 hours and 32 training runs, and the delivered checkpoint scored 0.890 macro F1 on 2,248 test logs. A video of those sessions will be linked here.
 
 ## Tools
 
